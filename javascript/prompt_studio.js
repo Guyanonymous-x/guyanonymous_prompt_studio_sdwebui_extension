@@ -204,7 +204,8 @@
             const known = new Set(await asTaskIds());
             button.click();
             const id = await waitFor(async () => (await asTaskIds()).find(x => !known.has(x)), 20000,
-                "Agent Scheduler did not report a new task.");
+                "Agent Scheduler did not report a new task. If its own Enqueue button does not work either, "
+                + "choose \"Studio queue\" under Settings > Prompt Studio.");
             const text = String(m.prompt || "").replace(/\s+/g, " ").trim().slice(0, 40);
             await postJSON(AS + "/task/" + encodeURIComponent(id), { name: "Studio: " + text }, "PUT");
             await postJSON("/prompt-studio/queue/record", Object.assign({ as_id: id }, item));

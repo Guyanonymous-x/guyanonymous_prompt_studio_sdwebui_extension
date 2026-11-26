@@ -176,3 +176,31 @@ def register(app):
     queue_post("/prompt-studio/queue/move", lambda s, b: s.move(str(b.get("id", "")), b.get("to")))
     queue_post("/prompt-studio/queue/clear", lambda s, b: s.clear())
     queue_post("/prompt-studio/queue/record", lambda s, b: s.record(b))
+
+    # ---- the Studio tab's saved data (docs/specs/STATE.md) ----
+
+    @app.get("/prompt-studio/state")
+    def studio_state(request: Request):
+        if not request_allowed(host_of(request)):
+            return denied()
+        from prompt_studio.state import StateError, store
+        try:
+            return JSONResponse(store.load(), headers=no_cache)
+        except StateError as e:
+            return JSONResponse({"error": str(e)}, status_code=500)
+
+    @app.post("/prompt-studio/state")
+    async def studio_state_save(request: Request):
+        if not request_allowed(host_of(request)):
+            return denied()
+        from prompt_studio.state import StateError, store
+        if "application/json" not in request.headers.get("content-type", ""):
+            return JSONResponse({"error": "Send JSON."}, status_code=415)
+        try:
+            body = await request.json()
+            if not isinstance(body, dict):
+                raise ValueError("Bad request.")
+            saved = store.update(body.get("set"), body.get("delete"))
+        except (ValueError, StateError) as e:
+            return JSONResponse({"error": str(e) or "Bad request."}, status_code=400)
+        return JSONResponse({"saved": saved})

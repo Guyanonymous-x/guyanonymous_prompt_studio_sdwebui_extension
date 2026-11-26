@@ -436,6 +436,10 @@
       <div class="row hidden" id="queue-adds"><button id="btn-enqueue" class="btn btn-slate btn-sm" title="Queue exactly the sample shown, its negative prompt and its seed">Add to queue</button>
         <button id="btn-enqueue-tpl" class="btn btn-slate btn-sm" title="Queue the template: each run gets its own wildcard picks (the seed is left to the WebUI)">Queue template</button></div>
       <div id="host-note" class="note"></div>
+      <div id="state-line" class="note" aria-live="polite"></div>
+      <div class="row"><button id="btn-state-export" class="btn btn-slate btn-sm" title="Download all of your Studio data as one JSON file">Export data</button>
+        <button id="btn-state-import" class="btn btn-slate btn-sm" title="Replace the saved Studio data with an exported file">Import data…</button></div>
+      <input type="file" id="state-file" accept=".json,application/json" class="hidden" />
     </div>
 
     <div class="card hidden" id="card-queue">
@@ -1094,10 +1098,12 @@ function toast(msg, type = 'info') {
   $('toasts').appendChild(t); setTimeout(() => t.remove(), type === 'error' ? 6000 : 3200);
 }
 function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }
-function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } if (STATE.ready) stateChanged(k, v); }
+const STATE = { ready: false, reloading: false, pending: new Map(), timer: 0, busy: false, saved: '', error: '' };   // data saved in the WebUI extension folder (host mode only)
 const IDB_NAME = 'WildcardStudio_v3', IDB_STORE = 'handles';
 function idb() { return new Promise((res, rej) => { const r = indexedDB.open(IDB_NAME, 1); r.onupgradeneeded = () => r.result.createObjectStore(IDB_STORE); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
-async function idbSet(k, v) { try { const db = await idb(); await new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, 'readwrite'); v == null ? tx.objectStore(IDB_STORE).delete(k) : tx.objectStore(IDB_STORE).put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch (e) { console.warn('IndexedDB:', e); } }
+async function idbSet(k, v) { if (STATE.ready && String(k).startsWith('kv:')) stateChanged(k, v); await idbWrite(k, v); }
+async function idbWrite(k, v) { try { const db = await idb(); await new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, 'readwrite'); v == null ? tx.objectStore(IDB_STORE).delete(k) : tx.objectStore(IDB_STORE).put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch (e) { console.warn('IndexedDB:', e); } }
 async function idbGet(k) { try { const db = await idb(); return await new Promise(res => { const r = db.transaction(IDB_STORE).objectStore(IDB_STORE).get(k); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); } catch { return null; } }
 const tick = () => new Promise(r => setTimeout(r));
 function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
@@ -2085,7 +2091,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'enter') { e.preventDefault(); rollAll(); }
   else if (k === 'o') { e.preventDefault(); openTemplateDialog(); }
 });
-window.addEventListener('beforeunload', e => { if (S.tpl.dirty && ed.value.trim()) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (!STATE.reloading && S.tpl.dirty && ed.value.trim()) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- adjustable layout (v2.3): remembered between sessions ---------- */
 const layout = Object.assign({ sideW: null, editorH: null, finalH: null, wrapNames: false }, lsGet('wps.layout', {}));
@@ -2914,7 +2920,7 @@ function hostConnect() {                             // resolves true when a hos
       if (m.type === 'host') {
         if (waiting) { hostStart(m); finish(true); }
         else if (HOST.on) hostQueue(m);
-        else { hostStart(m); hostRestore(); }        // a busy WebUI can answer after the wait is over
+        else { hostStart(m); stateStart().then(reloading => reloading || hostRestore()); }   // a busy WebUI can answer after the wait is over
         return;
       }
       const p = HOST.pending.get(m.id); if (!p || (m.type !== (p.type === 'queue:get' ? 'queue:ok' : p.type + ':ok') && m.type !== 'error')) return;
@@ -3020,6 +3026,105 @@ $('btn-send-template').onclick = () => hostSend('template');
 $('btn-send-exact').onclick = () => hostSend('exact');
 $('btn-enqueue').onclick = () => hostSend('exact', 'enqueue');
 $('btn-enqueue-tpl').onclick = () => hostSend('template', 'enqueue');
+
+/* ---------- Studio data in the extension folder (v3.5, host mode) ----------
+   The saved copy is the truth: it replaces the browser's at start-up. Changes made here are sent within 2 s.
+   Keys changed but not yet confirmed are listed in this browser, so a closed or offline page does not lose them. */
+const stateKey = k => /^(wps\.|kv:)[A-Za-z0-9_.:\-]{1,200}$/.test(k);
+const stateCopy = v => v == null ? null : JSON.parse(JSON.stringify(v));
+const stateCanon = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(n => [n, x[n]])) : x);
+const stateFlag = (name, v) => { try { if (v === undefined) return localStorage.getItem(name); v == null ? localStorage.removeItem(name) : localStorage.setItem(name, v); } catch { /* storage unavailable */ } return null; };
+const stateDirty = () => { try { return JSON.parse(stateFlag('pstudio.dirty') || '[]'); } catch { return []; } };
+const stateMarkDirty = () => stateFlag('pstudio.dirty', STATE.pending.size ? JSON.stringify([...STATE.pending.keys()]) : null);
+function stateShow() {
+  const t = STATE.saved ? new Date(STATE.saved) : null;
+  $('state-line').textContent = STATE.error || (STATE.pending.size && !STATE.saved) ? 'Not saved to the extension folder yet' + (STATE.error ? ` (${STATE.error})` : '.')
+    : STATE.ready ? 'Your Studio data is saved in the extension folder.' + (t && !isNaN(t) ? ` Last save: ${t.toLocaleString()}.` : '') : '';
+}
+function stateChanged(k, v) {
+  if (!stateKey(k)) return;
+  STATE.pending.set(k, { v: stateCopy(v), gone: v === undefined || (k.startsWith('kv:') && v === null) });
+  stateMarkDirty(); stateLater(2000);
+}
+function stateLater(ms) { if (!STATE.timer) STATE.timer = setTimeout(() => { STATE.timer = 0; stateFlush(); }, ms); }
+function stateBody(entries) { return { set: Object.fromEntries(entries.filter(([, e]) => !e.gone).map(([k, e]) => [k, e.v])), delete: entries.filter(([, e]) => e.gone).map(([k]) => k) }; }
+async function stateFlush() {
+  if (!STATE.ready || STATE.busy || !STATE.pending.size) return;
+  STATE.busy = true; clearTimeout(STATE.timer); STATE.timer = 0;
+  const sent = [...STATE.pending];
+  try {
+    const r = await rpc('state_set', stateBody(sent), 30000);
+    for (const [k, e] of sent) if (STATE.pending.get(k) === e) STATE.pending.delete(k);
+    STATE.saved = r.saved || STATE.saved; STATE.error = ''; stateMarkDirty();
+  } catch (e) { STATE.error = e.message; }
+  STATE.busy = false; stateShow();
+  if (STATE.pending.size) stateLater(STATE.error ? 5000 : 2000);
+}
+async function stateLocal() {                        // everything that is mirrored, as this browser has it
+  const out = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('wps.') && stateKey(k)) { const v = lsGet(k, undefined); if (v !== undefined) out[k] = v; } } } catch { /* storage unavailable */ }
+  try {
+    const db = await idb();
+    const keys = await new Promise((res, rej) => { const r = db.transaction(IDB_STORE).objectStore(IDB_STORE).getAllKeys(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    for (const k of keys) if (String(k).startsWith('kv:') && stateKey(k)) { const v = await idbGet(k); if (v != null) out[k] = stateCopy(v); }
+  } catch (e) { console.warn('IndexedDB:', e); }
+  return out;
+}
+async function stateStart() {                        // true when the page is reloading to take the saved data
+  let r;
+  try { r = await rpc('state_get', {}, 15000); }
+  catch (e) { STATE.error = e.message; stateShow(); setTimeout(stateStart, 5000); return false; }
+  const server = Object.assign({}, r.data), local = await stateLocal();
+  const first = !Object.keys(server).length, synced = !!stateFlag('pstudio.synced');
+  STATE.saved = r.saved || ''; STATE.error = '';
+  const mine = first ? Object.keys(local) : synced ? stateDirty() : [];      // changes this browser still owes the folder
+  for (const k of mine) {
+    if (!stateKey(k)) continue;
+    const gone = !(k in local); STATE.pending.set(k, { v: gone ? null : local[k], gone });
+    if (gone) delete server[k]; else server[k] = local[k];
+  }
+  const differs = first ? [] : [...new Set([...Object.keys(server), ...Object.keys(local)])].filter(k => stateKey(k) && stateCanon(server[k]) !== stateCanon(local[k]));
+  for (const k of differs) {
+    if (k.startsWith('kv:')) await idbWrite(k, k in server ? server[k] : null);
+    else try { k in server ? localStorage.setItem(k, JSON.stringify(server[k])) : localStorage.removeItem(k); } catch { /* storage unavailable */ }
+  }
+  stateFlag('pstudio.synced', '1'); stateMarkDirty();
+  let reloaded = false; try { reloaded = !!sessionStorage.getItem('pstudio.reloaded'); } catch { reloaded = true; }
+  if (differs.length && !reloaded) {                 // reload once, so everything read at start-up comes from the saved data
+    try { sessionStorage.setItem('pstudio.reloaded', '1'); STATE.reloading = true; location.reload(); return true; } catch { STATE.reloading = false; }
+  }
+  try { sessionStorage.removeItem('pstudio.reloaded'); } catch { /* storage unavailable */ }
+  STATE.ready = true; stateShow();
+  if (STATE.pending.size) { await stateFlush(); if (first && !STATE.error) toast('Studio data now saved in the extension folder', 'success'); }
+  return false;
+}
+function stateLeave() {                              // the page is going away or hidden: send what is waiting
+  if (!STATE.ready || !STATE.pending.size) return;
+  hostPost(Object.assign({ type: 'state_set', id: 'ps-leave' }, stateBody([...STATE.pending])));
+}
+window.addEventListener('pagehide', stateLeave);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stateFlush(); });
+$('btn-state-export').onclick = async () => {
+  try {
+    await stateFlush(); const r = await rpc('state_get', {}, 30000);
+    downloadBlob('prompt-studio-data.json', new Blob([JSON.stringify({ app: 'wps-state', version: 1, saved: r.saved, data: r.data }, null, 1)], { type: 'application/json' }));
+  } catch (e) { toast('Could not export: ' + e.message, 'error'); }
+};
+$('btn-state-import').onclick = () => $('state-file').click();
+$('state-file').addEventListener('change', async ev => {
+  const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text()); if (j.app !== 'wps-state' || !j.data || typeof j.data !== 'object') throw new Error('not a Studio data file');
+    const data = Object.fromEntries(Object.entries(j.data).filter(([k]) => stateKey(k)));
+    if (!Object.keys(data).length) throw new Error('the file holds no Studio data');
+    if (!confirm('Replace all of your saved Studio data with the data in this file? The page reloads afterwards.')) return;
+    const now = await rpc('state_get', {}, 30000);
+    STATE.ready = false; clearTimeout(STATE.timer); STATE.timer = 0; STATE.pending.clear(); stateMarkDirty();   // nothing from this page may overwrite the import
+    try { await rpc('state_set', { set: data, delete: Object.keys(now.data || {}).filter(k => !(k in data)) }, 60000); }
+    catch (e) { STATE.ready = true; throw e; }
+    STATE.reloading = true; location.reload();
+  } catch (e) { toast('Could not import: ' + e.message, 'error'); }
+});
 
 /* ---------- WebUI queue card (v3.5): the list comes from the WebUI page; this page only shows it ---------- */
 const QUEUE = { data: null, shown: '', open: new Set(), all: false, busy: false, timer: 0, previews: new Map() };
@@ -3153,6 +3258,8 @@ $('btn-queue-clear').onclick = () => { if (confirm('Remove every item from the S
 /* ---------- start-up ---------- */
 (async function init() {
   const hosted = hostConnect(), startSeq = loadSeq;
+  // in the WebUI tab the saved data comes first, so that everything read below comes from it
+  if (window.parent !== window && await hosted && await stateStart()) return;
   bindOptions();
   S.seed = randomSeed(); $('seed').value = S.seed;
   const draft = lsGet('wps.draft', null);

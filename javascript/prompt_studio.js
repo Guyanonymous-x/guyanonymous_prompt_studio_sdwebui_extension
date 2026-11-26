@@ -414,6 +414,20 @@
                 post({ type: "active:ok", id: m.id });
                 return;
             }
+            case "state_get": {                        // the Studio's saved data (docs/specs/STATE.md)
+                const r = await getJSON("/prompt-studio/state");
+                post({ type: "state_get:ok", id: m.id, data: r.data, saved: r.saved });
+                return;
+            }
+            case "state_set": {
+                const body = JSON.stringify({ set: m.set || {}, delete: m.delete || [] });
+                const r = await getJSON("/prompt-studio/state", {
+                    method: "POST", headers: { "Content-Type": "application/json" }, body,
+                    keepalive: body.length < 20000,    // small saves finish even if the page is closing
+                });
+                post({ type: "state_set:ok", id: m.id, saved: r.saved });
+                return;
+            }
             case "send":
                 await doSend(m);
                 post({ type: "send:ok", id: m.id });

@@ -2907,11 +2907,16 @@ function hostConnect() {                             // resolves true when a hos
   if (window.parent === window) return Promise.resolve(false);
   return new Promise(done => {
     let waiting = true;
-    const finish = ok => { if (!waiting) return; waiting = false; clearTimeout(timer); if (!ok) window.removeEventListener('message', onMessage); done(ok); };
+    const finish = ok => { if (!waiting) return; waiting = false; clearTimeout(timer); done(ok); };
     const onMessage = ev => {
       if (ev.source !== window.parent || !sameOrigin(ev.origin)) return;
       const m = ev.data; if (!m || typeof m !== 'object' || m.ps !== 1) return;
-      if (m.type === 'host') { if (waiting) { hostStart(m); finish(true); } else if (HOST.on) hostQueue(m); return; }
+      if (m.type === 'host') {
+        if (waiting) { hostStart(m); finish(true); }
+        else if (HOST.on) hostQueue(m);
+        else { hostStart(m); hostRestore(); }        // a busy WebUI can answer after the wait is over
+        return;
+      }
       const p = HOST.pending.get(m.id); if (!p || (m.type !== (p.type === 'queue:get' ? 'queue:ok' : p.type + ':ok') && m.type !== 'error')) return;
       HOST.pending.delete(m.id); clearTimeout(p.timer);
       if (m.type === 'error') p.rej(new Error(m.message || 'The WebUI reported an error.')); else p.res(m);
@@ -3150,9 +3155,8 @@ $('btn-queue-clear').onclick = () => { if (confirm('Remove every item from the S
   for (const k of KINDS) { const h = await idbGet(k.id); if (h) S.handles[k.id] = h; }
   refreshStatus(); renderList(); highlight(); await extInit(draft);
   const inHost = await hosted;                       // in the WebUI tab, come back to the source used last
-  const last = inHost ? lsGet('wps.hostSource', null) : null;
-  const local = !inHost || !!(last && last.kind === 'local' && S.handles.wildcards);
-  if (!local && loadSeq === startSeq) await hostLoad(last && last.kind === 'host' && HOST.folders.some(f => f.id === last.id) ? last.id : HOST.folder);
+  const local = !inHost || hostLastLocal();
+  if (!local && loadSeq === startSeq) await hostRestore();
   const w = local && (!inHost || loadSeq === startSeq) && S.handles.wildcards;
   if (w) {
     try {

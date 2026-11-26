@@ -242,6 +242,15 @@
   .card { background: rgba(15,23,42,.8); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
   .card h3 { font-size: 0.6875rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #cbd5e1; }
   .card p.note { font-size: 0.6875rem; color: var(--muted); line-height: 1.45; }
+  #queue-list { display: flex; flex-direction: column; gap: 0.4rem; max-height: 60vh; overflow-y: auto; }
+  .qrow { flex: none; border: 1px solid var(--line); border-radius: 0.375rem; padding: 0.375rem 0.5rem; font-size: 0.6875rem; line-height: 1.45; min-width: 0; }
+  .qmeta { color: var(--muted); overflow-wrap: anywhere; }
+  .qline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.25rem; }
+  .qbtns .btn { font-size: 0.625rem; padding: 0.125rem 0.375rem; }
+  .qfull { margin-top: 0.375rem; border-top: 1px solid var(--line); padding-top: 0.25rem; }
+  .qfull b { display: block; margin-top: 0.25rem; color: var(--muted); font-weight: 600; }
+  .qfull div { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
   .field { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted); }
   .field input[type=number] { width: 6.5rem; text-align: center; font-family: var(--mono); }
   .progress { width: 100%; height: 0.5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 9999px; overflow: hidden; }
@@ -424,8 +433,22 @@
       <div class="field"><label for="host-target">Send to</label><select id="host-target"><option value="txt2img">txt2img</option><option value="img2img">img2img</option></select></div>
       <div class="row"><button id="btn-send-template" class="btn btn-indigo btn-sm" title="Put the template and negative prompt in the WebUI and let the Prompt Studio accordion fill the wildcards">Send template</button>
         <button id="btn-send-exact" class="btn btn-emerald btn-sm" title="Put exactly the sample shown, its negative prompt and its seed in the WebUI">Send exact sample</button></div>
-      <button id="btn-enqueue" class="btn btn-slate btn-sm hidden">Add to queue</button>
+      <div class="row hidden" id="queue-adds"><button id="btn-enqueue" class="btn btn-slate btn-sm" title="Queue exactly the sample shown, its negative prompt and its seed">Add to queue</button>
+        <button id="btn-enqueue-tpl" class="btn btn-slate btn-sm" title="Queue the template: each run gets its own wildcard picks (the seed is left to the WebUI)">Queue template</button></div>
       <div id="host-note" class="note"></div>
+    </div>
+
+    <div class="card hidden" id="card-queue">
+      <h3>Queue</h3>
+      <div id="queue-head" class="note"></div>
+      <div class="row hidden" id="queue-run-row"><button id="btn-queue-run" class="btn btn-emerald btn-sm">Run queue</button>
+        <button id="btn-queue-clear" class="btn btn-slate btn-sm">Clear Studio queue</button></div>
+      <div id="queue-run-note" class="note hidden">Run queue uses the WebUI’s current settings (model, sampler, size and so on) for the tab chosen under “Send to”.</div>
+      <input id="queue-filter" type="search" placeholder="Filter the queue" aria-label="Filter the queue" />
+      <div id="queue-counts" class="note"></div>
+      <div class="row"><button id="btn-queue-all" class="btn btn-slate btn-sm" aria-pressed="false">Show all in full</button>
+        <button id="btn-queue-save" class="btn btn-slate btn-sm">Save list as .txt</button></div>
+      <div id="queue-list"></div>
     </div>
 
     <div class="card">
@@ -2887,7 +2910,7 @@ function hostConnect() {                             // resolves true when a hos
       if (ev.source !== window.parent || !sameOrigin(ev.origin)) return;
       const m = ev.data; if (!m || typeof m !== 'object' || m.ps !== 1) return;
       if (m.type === 'host') { if (waiting) { hostStart(m); finish(true); } return; }
-      const p = HOST.pending.get(m.id); if (!p || (m.type !== p.type + ':ok' && m.type !== 'error')) return;
+      const p = HOST.pending.get(m.id); if (!p || (m.type !== (p.type === 'queue:get' ? 'queue:ok' : p.type + ':ok') && m.type !== 'error')) return;
       HOST.pending.delete(m.id); clearTimeout(p.timer);
       if (m.type === 'error') p.rej(new Error(m.message || 'The WebUI reported an error.')); else p.res(m);
     };
@@ -2897,14 +2920,16 @@ function hostConnect() {                             // resolves true when a hos
   });
 }
 function hostStart(m) {
-  HOST.on = true; HOST.queue = !!m.queue;
+  HOST.on = true; HOST.queue = m.queue && typeof m.queue === 'object' ? m.queue : !!m.queue;
   HOST.folders = (Array.isArray(m.folders) ? m.folders : []).filter(f => f && f.id != null).map(f => ({ id: String(f.id), label: String(f.label || f.id) }));
   HOST.folder = HOST.folders.some(f => f.id === String(m.active)) ? String(m.active) : (HOST.folders[0] || {}).id || '';
   $('host-row').classList.remove('hidden'); $('card-webui').classList.remove('hidden');
-  $('btn-enqueue').classList.toggle('hidden', !HOST.queue);
+  $('queue-adds').classList.toggle('hidden', !HOST.queue);
+  $('card-queue').classList.toggle('hidden', !HOST.queue);
   $('host-target').value = lsGet('wps.hostTarget', 'txt2img') === 'img2img' ? 'img2img' : 'txt2img';
   $('btn-reconnect').classList.add('hidden');
   hostSync();
+  if (HOST.queue) queueStart();
 }
 function hostSync() {                                // keeps the picker, note and read-only controls in step with the source
   const sel = $('host-folder'), local = !HOST.loading && S.source !== 'host';
@@ -2952,15 +2977,20 @@ async function hostSend(mode, type = 'send') {
       pushHistory(); msg.prompt = S.final; msg.seed = S.seed >>> 0;
       msg.negative = (await affixes(msg.seed)).neg;
     }
-    await rpc(type, msg, 30000);
+    if (type === 'enqueue') msg.kind = mode;
+    await rpc(type, msg, type === 'send' ? 30000 : 90000);
     const what = mode === 'template' ? 'Template' : 'Exact sample';
     toast(type === 'send' ? `${what} sent to ${target}.` : `${what} added to the queue.`, 'success');
-  } catch (e) { toast('Could not send: ' + e.message, 'error'); }
+    if (type === 'enqueue') queueRefresh();
+  } catch (e) { toast(`Could not ${type === 'send' ? 'send' : 'add to the queue'}: ${e.message}`, 'error'); }
 }
 function hostMenuItems(item) {
   const target = $('host-target').value;
   item(`Send template to ${target}`, () => hostSend('template'));
   item(`Send exact sample to ${target}`, () => hostSend('exact'));
+  if (!HOST.queue) return;
+  item(`Add to queue (${target})`, () => hostSend('exact', 'enqueue'));
+  item(`Queue template (${target})`, () => hostSend('template', 'enqueue'));
 }
 $('host-folder').addEventListener('change', () => {
   const id = $('host-folder').value; if (!id) return;
@@ -2970,7 +3000,137 @@ $('host-folder').addEventListener('change', () => {
 $('host-target').addEventListener('change', () => lsSet('wps.hostTarget', $('host-target').value));
 $('btn-send-template').onclick = () => hostSend('template');
 $('btn-send-exact').onclick = () => hostSend('exact');
-$('btn-enqueue').onclick = () => hostSend('template', 'enqueue');
+$('btn-enqueue').onclick = () => hostSend('exact', 'enqueue');
+$('btn-enqueue-tpl').onclick = () => hostSend('template', 'enqueue');
+
+/* ---------- WebUI queue card (v3.5): the list comes from the WebUI page; this page only shows it ---------- */
+const QUEUE = { data: null, shown: '', open: new Set(), all: false, busy: false, timer: 0, previews: new Map() };
+const queueKey = x => x.source + ':' + x.id;
+const queueKind = x => x.kind === 'outside' ? 'added outside the Studio' : x.kind === 'template' ? 'template' : 'exact';
+const queueSeed = x => Number.isInteger(x.seed) && x.seed >= 0 ? String(x.seed) : 'random';
+const queueFolder = x => x.folder ? hostLabel(x.folder) : '';
+const queueOpts = x => Object.keys(x.opts || {}).filter(k => x.opts[k]).join(', ');
+const queueSettings = x => Object.entries(x.settings || {}).map(([k, v]) => `${k}: ${v}`).join(', ');
+const queueItems = () => (QUEUE.data ? QUEUE.data.items : []);
+function queueStart() {
+  if (QUEUE.timer) return;
+  QUEUE.timer = setInterval(() => {                 // only while the card is open and the tab is being looked at
+    if (innerWidth && !document.hidden && !$('card-queue').classList.contains('collapsed')) queueRefresh();
+  }, 3000);
+  queueRefresh();
+}
+async function queueRefresh() {
+  if (!HOST.queue || QUEUE.busy) return;
+  QUEUE.busy = true;
+  try { const r = await rpc('queue:get', {}, 30000); QUEUE.data = Object.assign({}, r, { items: Array.isArray(r.items) ? r.items : [] }); QUEUE.error = ''; }
+  catch (e) { QUEUE.error = e.message; }
+  finally { QUEUE.busy = false; }
+  queueDraw();
+}
+function queueText(x) {                             // one item, as plain text
+  const out = [`${queueKind(x)} · ${x.target} · ${x.status} · seed ${queueSeed(x)}${queueFolder(x) ? ' · folder ' + queueFolder(x) : ''}`, 'Prompt: ' + x.prompt];
+  if (x.negative) out.push('Negative prompt: ' + x.negative);
+  if (x.template && x.template !== x.prompt) out.push('Template: ' + x.template);
+  if (x.negative_template && x.negative_template !== x.negative) out.push('Negative template: ' + x.negative_template);
+  if (queueOpts(x)) out.push('Options: ' + queueOpts(x));
+  if (queueSettings(x)) out.push('Settings: ' + queueSettings(x));
+  if (x.error) out.push('Error: ' + x.error);
+  return out.join('\n');
+}
+async function queuePreview(x, box) {               // a template with a fixed seed, made with this page's engine
+  const key = JSON.stringify([x.template, x.negative_template, x.seed, x.folder, hostOpts(), HOST.loaded, S.index.size]);
+  let p = QUEUE.previews.get(key);
+  if (!p) {
+    const one = async (text, seed) => !/__|\$\{|\{/.test(text || '') ? text || '' : finalize(flat(await evaluate(text, seed, new Map(), newIssues())));
+    p = Promise.all([one(x.template, x.seed >>> 0), one(x.negative_template, xmur3((x.seed >>> 0) + '|neg'))]);
+    QUEUE.previews.set(key, p);
+  }
+  try {
+    const [pos, neg] = await p;
+    const notes = [], mine = hostOpts();
+    if (Object.keys(x.opts || {}).some(k => !!x.opts[k] !== mine[k])) notes.push('your syntax switches differ from the item’s');
+    if (x.folder && (S.source !== 'host' || HOST.loaded !== x.folder)) notes.push(`the files loaded here are not from the item’s folder “${queueFolder(x)}”`);
+    box.textContent = pos + (neg ? '\n\nNegative: ' + neg : '') + (notes.length ? `\n\n(The result may differ: ${notes.join('; ')}.)` : '');
+  } catch (e) { QUEUE.previews.delete(key); box.textContent = 'No preview: ' + e.message; }
+}
+function queueFull(x) {
+  const full = mkEl('div', 'qfull');
+  const part = (name, text) => { if (!text) return null; full.append(mkEl('b', '', name)); return full.appendChild(mkEl('div', '', text)); };
+  part('Prompt', x.prompt); part('Negative prompt', x.negative);
+  if (x.kind === 'template') { part('Template', x.template); part('Negative template', x.negative_template); }
+  part('Seed', queueSeed(x)); part('Kind', `${queueKind(x)} (${x.target})`); part('Folder', queueFolder(x)); part('Options', queueOpts(x));
+  part('Settings', queueSettings(x)); part('Error', x.error);
+  if (x.kind === 'template' && x.seed >= 0) queuePreview(x, part('Preview', 'Making the preview…'));
+  const btns = mkEl('div', 'qbtns');
+  btns.append(queueButton('Copy prompt', () => copyText(x.prompt)), queueButton('Copy all', () => copyText(queueText(x))));
+  full.appendChild(btns);
+  return full;
+}
+function queueButton(label, run, off) { const b = mkEl('button', 'btn btn-slate btn-sm', label); b.type = 'button'; b.disabled = !!off; b.onclick = run; return b; }
+async function queueAct(type, fields) {
+  try { await rpc(type, fields, 60000); } catch (e) { toast('Queue: ' + e.message, 'error'); }
+  QUEUE.shown = ''; await queueRefresh();
+}
+function queueBack(x) {
+  const template = x.kind === 'template';
+  loadTemplateText(template ? x.template : x.prompt, 'from-queue', null);
+  ext.negative = (template ? x.negative_template : x.negative) || ''; saveExt(); syncExtInputs();
+  if (x.seed >= 0) { S.seed = x.seed >>> 0; $('seed').value = S.seed; }
+  refreshSample();
+  const extra = (ext.prefix || '').trim() || (ext.suffix || '').trim();
+  toast(extra ? 'Opened in the editor. Your prefix and suffix are still set and are added again.' : 'Opened in the editor.', extra ? 'info' : 'success');
+}
+function queueRow(x, n, items) {
+  const row = mkEl('div', 'qrow'), key = queueKey(x);
+  const same = items.filter(y => y.source === x.source && (x.source === 'studio' || y.status === 'waiting')), at = same.indexOf(x);
+  row.append(mkEl('div', 'qmeta', [`${n}. ${x.status}`, queueKind(x), x.target, 'seed ' + queueSeed(x), queueFolder(x), QUEUE.data.system !== x.source ? (x.source === 'studio' ? 'Studio queue' : 'Agent Scheduler') : ''].filter(Boolean).join(' · ')));
+  const line = mkEl('div', 'qline', x.prompt.replace(/\s+/g, ' ') || '(no prompt)'); line.title = x.prompt.slice(0, 500); row.append(line);
+  const btns = mkEl('div', 'qbtns'), open = QUEUE.all || QUEUE.open.has(key);
+  btns.append(
+    queueButton(open ? 'Brief' : 'Full', () => { if (QUEUE.all) { QUEUE.all = false; $('btn-queue-all').setAttribute('aria-pressed', 'false'); $('btn-queue-all').textContent = 'Show all in full'; items.forEach(y => QUEUE.open.add(queueKey(y))); } if (!QUEUE.open.delete(key)) QUEUE.open.add(key); QUEUE.shown = ''; queueDraw(); }),
+    queueButton('Copy', () => copyText(x.prompt)),
+    queueButton('Remove', () => { if (x.source !== 'studio' && x.status === 'running' && !confirm('This task is running. Removing it interrupts it. Continue?')) return; queueAct('queue:remove', { item: x.id, source: x.source }); }, x.source === 'studio' && x.status === 'running'),
+    queueButton('Up', () => queueAct('queue:move', { item: x.id, source: x.source, dir: 'up' }), at <= 0),
+    queueButton('Down', () => queueAct('queue:move', { item: x.id, source: x.source, dir: 'down' }), at < 0 || at >= same.length - 1),
+    queueButton('Back to Studio', () => queueBack(x)));
+  row.append(btns);
+  if (x.error && !open) row.append(mkEl('div', 'qmeta', 'Error: ' + x.error));
+  if (open) row.append(queueFull(x));
+  return row;
+}
+function queueDraw() {
+  const d = QUEUE.data, items = queueItems(), filter = $('queue-filter').value.trim().toLowerCase();
+  const count = s => items.filter(x => x.status === s).length;
+  const name = !d ? '' : d.system === 'agent-scheduler' ? `Agent Scheduler${d.fork ? ` (${d.fork})` : ''}` : 'Studio queue';
+  const head = QUEUE.error ? 'Queue could not be read: ' + QUEUE.error
+    : d ? `Queue: ${name}, ${count('waiting')} waiting, ${count('running')} running${d.paused ? ' (paused)' : ''}` : 'Reading the queue…';
+  $('queue-head').textContent = head + (d && d.note ? '. ' + d.note : '');
+  const studio = d && (d.system === 'studio' || items.some(x => x.source === 'studio'));
+  $('queue-run-row').classList.toggle('hidden', !studio); $('queue-run-note').classList.toggle('hidden', !studio);
+  $('btn-queue-run').textContent = `Run queue (${$('host-target').value})`;
+  $('btn-queue-run').disabled = !items.some(x => x.source === 'studio' && x.status === 'waiting' && x.target === $('host-target').value);
+  $('btn-queue-clear').disabled = !items.some(x => x.source === 'studio' && x.status !== 'running');
+  const shown = items.map((x, i) => [x, i + 1]).filter(([x]) => !filter || [x.prompt, x.negative, x.template, x.status, queueKind(x), queueSeed(x), queueFolder(x), x.target].join('\n').toLowerCase().includes(filter));
+  $('queue-counts').textContent = !items.length ? 'The queue is empty.' : [filter ? `${shown.length} of ${items.length} shown` : `${items.length} item${items.length === 1 ? '' : 's'}`, ...['waiting', 'running', 'done', 'failed'].filter(count).map(s => `${count(s)} ${s}`)].join(' · ');
+  const sig = JSON.stringify([d, filter, QUEUE.all, [...QUEUE.open]]);
+  if (sig === QUEUE.shown) return;                  // unchanged: keep the scroll position and any selection
+  QUEUE.shown = sig;
+  const list = $('queue-list'), top = list.scrollTop;
+  list.replaceChildren(...shown.map(([x, n]) => queueRow(x, n, items))); list.scrollTop = top;
+}
+$('queue-filter').addEventListener('input', queueDraw);
+$('host-target').addEventListener('change', queueDraw);
+$('btn-queue-all').onclick = () => {
+  QUEUE.all = !QUEUE.all; if (!QUEUE.all) QUEUE.open.clear();
+  $('btn-queue-all').setAttribute('aria-pressed', String(QUEUE.all)); $('btn-queue-all').textContent = QUEUE.all ? 'Show all in brief' : 'Show all in full';
+  queueDraw();
+};
+$('btn-queue-save').onclick = () => {
+  const items = queueItems(); if (!items.length) return toast('The queue is empty.', 'error');
+  downloadBlob('prompt-studio-queue.txt', new Blob([items.map((x, i) => `${i + 1}. ${queueText(x)}`).join('\n\n') + '\n'], { type: 'text/plain' }));
+};
+$('btn-queue-run').onclick = () => queueAct('queue:run', { target: $('host-target').value });
+$('btn-queue-clear').onclick = () => { if (confirm('Remove every item from the Studio queue? (A running item stays.)')) queueAct('queue:clear', { source: 'studio' }); };
 
 /* ---------- start-up ---------- */
 (async function init() {

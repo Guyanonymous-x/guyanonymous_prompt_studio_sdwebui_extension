@@ -133,3 +133,46 @@ def register(app):
         except (ValueError, AttributeError, folders.StoreError) as e:
             return JSONResponse({"error": str(e) or "Bad request."}, status_code=400)
         return JSONResponse({"active": data["active"]})
+
+    # ---- stage 3: the generation queue (docs/specs/QUEUE.md) ----
+
+    @app.get("/prompt-studio/queue")
+    def studio_queue(request: Request):
+        if not request_allowed(host_of(request)):
+            return denied()
+        from modules import shared
+        from prompt_studio import integrations
+        from prompt_studio.queue import QueueError, store
+        try:
+            data = store.snapshot()
+        except QueueError as e:
+            return JSONResponse({"error": str(e)}, status_code=500)
+        scheduler = integrations.detect().get("agent_scheduler")
+        data["system_setting"] = shared.opts.data.get("prompt_studio_queue_system", "Auto")
+        data["agent_scheduler"] = {"fork": scheduler["fork"]} if scheduler else None
+        return JSONResponse(data, headers=no_cache)
+
+    def queue_post(path, action):
+        async def handler(request: Request):
+            if not request_allowed(host_of(request)):
+                return denied()
+            from prompt_studio.queue import QueueError, store
+            # JSON only: another web site cannot send this type without the browser asking first
+            if "application/json" not in request.headers.get("content-type", ""):
+                return JSONResponse({"error": "Send JSON."}, status_code=415)
+            try:
+                body = await request.json()
+                if not isinstance(body, dict):
+                    raise ValueError("Bad request.")
+                result = action(store, body)
+            except (ValueError, QueueError) as e:
+                return JSONResponse({"error": str(e) or "Bad request."}, status_code=400)
+            return JSONResponse(result or {"ok": True})
+
+        app.add_api_route(path, handler, methods=["POST"])
+
+    queue_post("/prompt-studio/queue/add", lambda s, b: {"item": s.add(b)})
+    queue_post("/prompt-studio/queue/remove", lambda s, b: s.remove(str(b.get("id", ""))))
+    queue_post("/prompt-studio/queue/move", lambda s, b: s.move(str(b.get("id", "")), b.get("to")))
+    queue_post("/prompt-studio/queue/clear", lambda s, b: s.clear())
+    queue_post("/prompt-studio/queue/record", lambda s, b: s.record(b))

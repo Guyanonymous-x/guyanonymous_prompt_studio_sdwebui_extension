@@ -316,6 +316,11 @@ def on_ui_settings():
     section = ("prompt_studio", "Prompt Studio")
     shared.opts.add_option("prompt_studio_allow_remote_folder_edit", shared.OptionInfo(
         False, "Allow adding and removing wildcard folders from other computers (with --listen)", section=section))
+    shared.opts.add_option("prompt_studio_queue_system", shared.OptionInfo(
+        "Auto", "Queue used by the Studio tab (Auto: Agent Scheduler when it works, else the Studio queue)",
+        gr.Dropdown, {"choices": ["Auto", "Agent Scheduler", "Studio queue"]}, section=section))
+    shared.opts.add_option("prompt_studio_queue_keep_done", shared.OptionInfo(
+        False, "Keep finished items in the Studio queue", section=section))
 
 
 script_callbacks.on_ui_settings(on_ui_settings)

@@ -82,6 +82,10 @@ The generated image keeps these fields in its info:
 - `Studio missing`, the names that were not found;
 - `Studio note`, for example when Dynamic Prompts was switched off for the image.
 
+**Restore template from pasted PNG Info.** Paste an image's PNG Info with the ↙ button as usual (the panel stays off). Then open the panel and press **Restore template from pasted PNG Info**: the Studio template and negative template go back into the prompt boxes and the panel is switched on, so new images get fresh picks.
+
+**Prompt matrix.** The built-in Prompt matrix script splits the prompt at every `|` before the Studio runs, so `{a|b}` inline choices don't survive it. The Studio warns in the console and in PNG Info; use `__file__` wildcards with Prompt matrix.
+
 ## Prompt Studio tab
 
 The **Prompt Studio** tab shows the Studio app inside the WebUI. It is the same file as the standalone app. The app works the same way, with a few extra things in host mode.

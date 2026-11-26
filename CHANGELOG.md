@@ -13,6 +13,8 @@ Shows Prompt Studio app v3.5.
 - A switchable wildcard folder list. Your own folders can be added, and the Dynamic Prompts and Wildcards extension folders are found automatically. Folders are rescanned only when needed, so 150,000+ file libraries stay fast.
 - PNG Info keeps the template, negative template, folder, options and any missing names.
 - Leaves prompts untouched when the panel is off, or when a prompt has no Studio syntax.
+- **Restore template from pasted PNG Info** puts an image's Studio template back in the prompt boxes.
+- Warns when the Prompt matrix script would break `{a|b}` choices.
 
 **Dynamic Prompts and Wildcards**
 - While the panel is on, Dynamic Prompts is switched off for that generation only, so one resolver runs. The Studio also runs before the Wildcards extension.

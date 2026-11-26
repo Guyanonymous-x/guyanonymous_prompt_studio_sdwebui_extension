@@ -319,3 +319,22 @@ def on_ui_settings():
 
 
 script_callbacks.on_ui_settings(on_ui_settings)
+
+
+# ---- stage 2: the Prompt Studio tab (docs/specs/BRIDGE.md) ----
+
+def on_ui_tabs():
+    with gr.Blocks(analytics_enabled=False) as tab:
+        gr.HTML('<iframe id="prompt_studio_frame" src="/prompt-studio/app" title="Prompt Studio" '
+                'style="width:100%;height:calc(100vh - 150px);min-height:600px;border:0;"></iframe>',
+                elem_id="prompt_studio_tab_html")
+    return [(tab, "Prompt Studio", "prompt_studio_tab")]
+
+
+def on_app_started(_demo, app):
+    from prompt_studio import routes
+    routes.register(app)
+
+
+script_callbacks.on_ui_tabs(on_ui_tabs)
+script_callbacks.on_app_started(on_app_started)

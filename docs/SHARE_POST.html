@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Share post: Guyanonymous' Prompt Studio for Forge Neo v1.0</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:1.5rem auto;padding:0 1rem;color:#1e293b}code{background:#eef;padding:.05em .3em;border-radius:3px}h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:1.5rem}</style></head><body>
+<div id="post"><h1>Guyanonymous' Prompt Studio for Forge Neo v1.0</h1>
+<p><strong>A Forge Neo extension for wildcard prompts: build them in Prompt Studio, generate them in Forge Neo.</strong></p>
+<p>I built Prompt Studio as a single offline HTML file for my own wildcard workflow. This extension brings it into Forge Neo. It reads your wildcard folders from the WebUI, makes exactly the same picks as the Studio for the same seed, and can send prompts straight to txt2img or into a queue.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Prompt Studio wildcards panel</strong> in txt2img and img2img: paste a Studio template and every image gets its own picks from its seed. The same seed gives the same prompt as the standalone Studio</li>
+<li>Full Studio syntax: <code>__file__</code>, nested wildcards, <code>{a|b|c}</code>, pick-several <code>{2-3$$, $$a|b|c}</code>, <code>3::</code> weights, and reusable picks <code>${hero=__names__}</code> … <code>${hero}</code> or <code>__names$hero__</code></li>
+<li><strong>Prompt Studio tab</strong>: the whole Studio app inside Forge Neo, reading the WebUI's wildcard folders (fast with 150,000+ files)</li>
+<li><strong>Send template</strong> (fresh picks per image) or <strong>Send exact sample</strong> (the prompt and seed you see) to txt2img or img2img</li>
+<li><strong>Queue</strong>: add exact samples or templates and run them in one go. Uses Agent Scheduler when its Enqueue works, otherwise its own queue, and tells you which. View the list in brief or in full</li>
+<li><strong>Wildcard folders you can switch between</strong>, including the Dynamic Prompts and Wildcards extension folders, found automatically</li>
+<li><strong>Plays well with Dynamic Prompts</strong>: while the Studio panel is on, Dynamic Prompts is switched off for that generation only, so one resolver runs</li>
+<li>Your Studio tabs, history, versions, projects and presets are saved in the extension folder, so they survive a browser change. Export and import included</li>
+<li>PNG Info keeps the template, folder and options, so any image can be repeated</li>
+<li>Safe by default: read-only file access, this PC only, never through <code>--share</code></li>
+</ul>
+<h2>How to start</h2>
+<ol>
+<li>Forge Neo: <strong>Extensions › Install from URL</strong> › <code>https://github.com/Guyanonymous-x/guyanonymous_prompt_studio_sdwebui_extension</code></li>
+<li>Restart Forge Neo</li>
+<li>Open the <strong>Prompt Studio</strong> tab, or tick the <strong>Prompt Studio wildcards</strong> panel in txt2img</li>
+</ol>
+<p>The README covers everything, including the syntax differences from Dynamic Prompts.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Made for Forge Neo. Also aimed at A1111, Forge and reForge, but not fully tested there</li>
+<li>The standalone Prompt Studio stays a separate, single offline HTML file: https://github.com/Guyanonymous-x/guyanonymous_prompt_studio</li>
+</ul>
+<p>Free for non-commercial use. Feedback, bug reports and feature ideas welcome.</p>
+<p>#StableDiffusion #ForgeNeo #Wildcards #PromptEngineering</p></div>
+</body></html>

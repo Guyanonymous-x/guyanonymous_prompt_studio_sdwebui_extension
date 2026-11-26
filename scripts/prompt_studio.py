@@ -153,6 +153,11 @@ class PromptStudioScript(scripts.Script):
                 mark = gr.Checkbox(label="Mark missing wildcards (for checking)", value=False,
                                    elem_id=f"prompt_studio_{tab}_mark")
             status = gr.HTML(status_html(data), elem_id=f"prompt_studio_{tab}_status")
+            # Filled by the WebUI's PNG Info paste (never switches the panel on by itself);
+            # "Restore template" puts it back in the prompt box.
+            pasted_template = gr.Textbox(visible=False, elem_id=f"prompt_studio_{tab}_pasted_template")
+            pasted_negative = gr.Textbox(visible=False, elem_id=f"prompt_studio_{tab}_pasted_negative")
+            restore = gr.Button("Restore template from pasted PNG Info", elem_id=f"prompt_studio_{tab}_restore")
             with gr.Accordion("Manage folders", open=False):
                 with gr.Row():
                     new_label = gr.Textbox(label="Label", elem_id=f"prompt_studio_{tab}_new_label")
@@ -198,6 +203,28 @@ class PromptStudioScript(scripts.Script):
                 return _folder_updates(folders.snapshot(), str(e))
             return _folder_updates(data)
 
+        # PNG Info paste: missing fields become "" so an older paste never lingers
+        self.infotext_fields = [
+            (pasted_template, lambda d: d.get("Studio template", "")),
+            (pasted_negative, lambda d: d.get("Studio negative template", "")),
+        ]
+        prompt_box = getattr(self, "_ps_prompt_box", None)
+        negative_box = getattr(self, "_ps_negative_box", None)
+        if prompt_box is not None:
+            def do_restore(template, negative):
+                if not template:
+                    return (gr.update(), gr.update(), gr.update(),
+                            gr.update(value="<p><b>Paste an image's PNG Info first (the ↙ button); "
+                                            "it has no Studio template yet.</b></p>" + status_html(folders.snapshot())))
+                return (template, negative if negative else gr.update(), True,
+                        gr.update(value="<p><b>Template restored and the panel switched on.</b></p>"
+                                        + status_html(folders.snapshot())))
+
+            outputs = [prompt_box, negative_box if negative_box is not None else pasted_negative, enabled, status]
+            restore.click(fn=do_restore, inputs=[pasted_template, pasted_negative], outputs=outputs)
+        else:
+            restore.visible = False
+
         refresh.click(fn=do_refresh, inputs=[], outputs=[folder, status])
         folder.change(fn=do_select, inputs=[folder], outputs=[status])
         add.click(fn=do_add, inputs=[new_label, new_path], outputs=[folder, status, new_label, new_path])
@@ -205,16 +232,42 @@ class PromptStudioScript(scripts.Script):
 
         return [enabled, folder, *boxes, seed_mode, mark]
 
+    def after_component(self, component, **kwargs):
+        """Remember this tab's prompt boxes (built before the panel) for Restore template."""
+        tab = "img2img" if self.is_img2img else "txt2img"
+        elem_id = kwargs.get("elem_id")
+        if elem_id == f"{tab}_prompt":
+            self._ps_prompt_box = component
+        elif elem_id == f"{tab}_neg_prompt":
+            self._ps_negative_box = component
+
     # ---- generation ----
 
     def before_process(self, p, enabled, *args):
         if not enabled:
             return
+        inline = bool(args[1]) if len(args) > 1 else False
+        if inline and self._selected_script_title(p) == "prompt matrix":
+            p._prompt_studio_matrix = True
+            _warn_once("matrix", "Prompt matrix splits the prompt at every | before Prompt Studio runs, "
+                                 "so {a|b} inline choices are broken. Use __file__ wildcards with it instead.")
         result = integrations.switch_off_dynamic_prompts(p)
         p._prompt_studio_dp = result
         if result == "unsafe":
             _log("Dynamic Prompts is on and could not be switched off safely for this generation. "
                  "Untick Dynamic Prompts, or untick Prompt Studio, so only one resolver runs.")
+
+    @staticmethod
+    def _selected_script_title(p):
+        """Title of the script chosen in the Script drop-down, lower case, or ''."""
+        try:
+            idx = int(p.script_args[0])
+            selectable = p.scripts.selectable_scripts
+            if 0 < idx <= len(selectable):
+                return selectable[idx - 1].title().strip().lower()
+        except Exception:
+            pass
+        return ""
 
     def process(self, p, enabled, folder_label, inline, weights, vars_, comments, one_para, tidy,
                 seed_mode, mark):
@@ -305,8 +358,13 @@ class PromptStudioScript(scripts.Script):
                                             zip(OPTION_BOXES, (inline, weights, vars_, comments, one_para, tidy)) if v)
         if seed_mode == SEED_SAME:
             params["Studio seed"] = "same for batch"
+        notes = []
         if getattr(p, "_prompt_studio_dp", None) == "off":
-            params["Studio note"] = "Dynamic Prompts off for this image"
+            notes.append("Dynamic Prompts off for this image")
+        if getattr(p, "_prompt_studio_matrix", False):
+            notes.append("Prompt matrix split {a|b} choices")
+        if notes:
+            params["Studio note"] = "; ".join(notes)
         if missing:
             params["Studio missing"] = ", ".join(sorted(missing))[:300]
             _log("not found in the active folder, left as written: " + ", ".join(sorted(missing)))

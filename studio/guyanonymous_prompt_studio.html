@@ -3084,6 +3084,8 @@ async function stateStart() {                        // true when the page is re
     if (gone) delete server[k]; else server[k] = local[k];
   }
   const differs = first ? [] : [...new Set([...Object.keys(server), ...Object.keys(local)])].filter(k => stateKey(k) && stateCanon(server[k]) !== stateCanon(local[k]));
+  // a browser meeting the saved data for the first time keeps a copy of what it held, in case it mattered
+  if (!synced && differs.length && Object.keys(local).length) await idbWrite('pstudio.replaced', { when: new Date().toISOString(), data: local });
   for (const k of differs) {
     if (k.startsWith('kv:')) await idbWrite(k, k in server ? server[k] : null);
     else try { k in server ? localStorage.setItem(k, JSON.stringify(server[k])) : localStorage.removeItem(k); } catch { /* storage unavailable */ }

@@ -2909,7 +2909,7 @@ function hostConnect() {                             // resolves true when a hos
     const onMessage = ev => {
       if (ev.source !== window.parent || !sameOrigin(ev.origin)) return;
       const m = ev.data; if (!m || typeof m !== 'object' || m.ps !== 1) return;
-      if (m.type === 'host') { if (waiting) { hostStart(m); finish(true); } return; }
+      if (m.type === 'host') { if (waiting) { hostStart(m); finish(true); } else if (HOST.on) hostQueue(m); return; }
       const p = HOST.pending.get(m.id); if (!p || (m.type !== (p.type === 'queue:get' ? 'queue:ok' : p.type + ':ok') && m.type !== 'error')) return;
       HOST.pending.delete(m.id); clearTimeout(p.timer);
       if (m.type === 'error') p.rej(new Error(m.message || 'The WebUI reported an error.')); else p.res(m);
@@ -2920,16 +2920,20 @@ function hostConnect() {                             // resolves true when a hos
   });
 }
 function hostStart(m) {
-  HOST.on = true; HOST.queue = m.queue && typeof m.queue === 'object' ? m.queue : !!m.queue;
+  HOST.on = true;
   HOST.folders = (Array.isArray(m.folders) ? m.folders : []).filter(f => f && f.id != null).map(f => ({ id: String(f.id), label: String(f.label || f.id) }));
   HOST.folder = HOST.folders.some(f => f.id === String(m.active)) ? String(m.active) : (HOST.folders[0] || {}).id || '';
   $('host-row').classList.remove('hidden'); $('card-webui').classList.remove('hidden');
-  $('queue-adds').classList.toggle('hidden', !HOST.queue);
-  $('card-queue').classList.toggle('hidden', !HOST.queue);
   $('host-target').value = lsGet('wps.hostTarget', 'txt2img') === 'img2img' ? 'img2img' : 'txt2img';
   $('btn-reconnect').classList.add('hidden');
   hostSync();
-  if (HOST.queue) queueStart();
+  hostQueue(m);
+}
+function hostQueue(m) {                              // the host says it has a queue (with `host`, or in a later one)
+  if (!m.queue) return;
+  HOST.queue = true;
+  $('queue-adds').classList.remove('hidden'); $('card-queue').classList.remove('hidden');
+  queueStart();
 }
 function hostSync() {                                // keeps the picker, note and read-only controls in step with the source
   const sel = $('host-folder'), local = !HOST.loading && S.source !== 'host';

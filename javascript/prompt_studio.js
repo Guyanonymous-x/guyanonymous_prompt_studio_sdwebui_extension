@@ -357,12 +357,11 @@
         switch (m.type) {
             case "hello": {
                 const f = await getJSON("/prompt-studio/folders");
-                let queue = null;
-                try { const q = await queueState(); queue = { system: q.system, note: q.note }; }
-                catch (e) { console.warn("[Prompt Studio] queue unavailable:", e); }
                 const msg = { type: "host", version: VERSION, folders: f.folders.map(x => ({ id: x.id, label: x.label })), active: f.active };
-                if (queue) msg.queue = queue;
-                post(msg);
+                post(msg);          // at once: the app only waits about 1.5 s for it
+                // the queue check can be slower (Agent Scheduler), so it follows in a second `host`
+                try { const q = await queueState(); post(Object.assign({}, msg, { queue: { system: q.system, note: q.note } })); }
+                catch (e) { console.warn("[Prompt Studio] queue unavailable:", e); }
                 return;
             }
             case "enqueue": {

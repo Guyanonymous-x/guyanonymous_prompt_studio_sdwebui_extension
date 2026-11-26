@@ -2974,7 +2974,13 @@ async function hostLoad(folder) {                    // one list request; each f
   finally { end(); refreshStatus(); }
 }
 function hostRemember(choice) { if (HOST.on) lsSet('wps.hostSource', choice); }   // the source to come back to after a reload
-const hostOpts = () =>({ inline: !!opts.inline, weights: !!opts.weights, vars: !!opts.vars, comments: !!opts.comments, one_para: !!opts.onePara, tidy: !!opts.tidy });
+const hostLastLocal = () => (lsGet('wps.hostSource', null) || {}).kind === 'local' && !!S.handles.wildcards;
+function hostRestore() {                             // the WebUI folder used last, unless local files were
+  if (hostLastLocal()) return Promise.resolve();
+  const last = lsGet('wps.hostSource', null);
+  return hostLoad(last && last.kind === 'host' && HOST.folders.some(f => f.id === last.id) ? last.id : HOST.folder);
+}
+const hostOpts = () => ({ inline: !!opts.inline, weights: !!opts.weights, vars: !!opts.vars, comments: !!opts.comments, one_para: !!opts.onePara, tidy: !!opts.tidy });
 async function hostSend(mode, type = 'send') {
   if (!HOST.on) return;
   const target = $('host-target').value;

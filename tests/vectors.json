@@ -1,0 +1,7202 @@
+{
+ "meta": {
+  "generated_by": "tools/make_vectors.mjs",
+  "source": "guyanonymous_prompt_studio.html",
+  "title": "Guyanonymous' Prompt Studio v3.4",
+  "generated_at": "2026-11-26T19:45:07.530Z",
+  "cases": 63,
+  "results": 1512
+ },
+ "cases": [
+  {
+   "id": "wc_basic",
+   "files": {
+    "colors.txt": "red\ngreen\nblue\nyellow"
+   },
+   "template": "a __colors__ car",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "a red car"
+    },
+    {
+     "seed": 1,
+     "text": "a red car"
+    },
+    {
+     "seed": 2,
+     "text": "a green car"
+    },
+    {
+     "seed": 3,
+     "text": "a green car"
+    },
+    {
+     "seed": 4,
+     "text": "a green car"
+    },
+    {
+     "seed": 5,
+     "text": "a blue car"
+    },
+    {
+     "seed": 6,
+     "text": "a green car"
+    },
+    {
+     "seed": 7,
+     "text": "a green car"
+    },
+    {
+     "seed": 8,
+     "text": "a blue car"
+    },
+    {
+     "seed": 9,
+     "text": "a red car"
+    },
+    {
+     "seed": 10,
+     "text": "a green car"
+    },
+    {
+     "seed": 11,
+     "text": "a blue car"
+    },
+    {
+     "seed": 42,
+     "text": "a yellow car"
+    },
+    {
+     "seed": 99,
+     "text": "a yellow car"
+    },
+    {
+     "seed": 123,
+     "text": "a green car"
+    },
+    {
+     "seed": 777,
+     "text": "a red car"
+    },
+    {
+     "seed": 1000,
+     "text": "a green car"
+    },
+    {
+     "seed": 31337,
+     "text": "a green car"
+    },
+    {
+     "seed": 65535,
+     "text": "a green car"
+    },
+    {
+     "seed": 65536,
+     "text": "a red car"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a green car"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a green car"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a yellow car"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a blue car"
+    }
+   ]
+  },
+  {
+   "id": "wc_twice_and_case",
+   "files": {
+    "colors.txt": "red\ngreen\nblue\nyellow"
+   },
+   "template": "__colors__ and __colors__ and __COLORS__ and __Colors.TXT__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "red and yellow and blue and green"
+    },
+    {
+     "seed": 1,
+     "text": "red and red and green and green"
+    },
+    {
+     "seed": 2,
+     "text": "green and yellow and green and yellow"
+    },
+    {
+     "seed": 3,
+     "text": "green and blue and blue and red"
+    },
+    {
+     "seed": 4,
+     "text": "green and yellow and yellow and green"
+    },
+    {
+     "seed": 5,
+     "text": "blue and yellow and blue and blue"
+    },
+    {
+     "seed": 6,
+     "text": "green and green and blue and red"
+    },
+    {
+     "seed": 7,
+     "text": "green and blue and red and yellow"
+    },
+    {
+     "seed": 8,
+     "text": "blue and green and blue and green"
+    },
+    {
+     "seed": 9,
+     "text": "red and green and yellow and blue"
+    },
+    {
+     "seed": 10,
+     "text": "green and blue and yellow and green"
+    },
+    {
+     "seed": 11,
+     "text": "blue and green and red and green"
+    },
+    {
+     "seed": 42,
+     "text": "yellow and yellow and red and red"
+    },
+    {
+     "seed": 99,
+     "text": "yellow and yellow and green and blue"
+    },
+    {
+     "seed": 123,
+     "text": "green and yellow and yellow and red"
+    },
+    {
+     "seed": 777,
+     "text": "red and yellow and blue and green"
+    },
+    {
+     "seed": 1000,
+     "text": "green and green and blue and green"
+    },
+    {
+     "seed": 31337,
+     "text": "green and red and red and red"
+    },
+    {
+     "seed": 65535,
+     "text": "green and red and blue and yellow"
+    },
+    {
+     "seed": 65536,
+     "text": "red and blue and green and yellow"
+    },
+    {
+     "seed": 2147483647,
+     "text": "green and blue and red and red"
+    },
+    {
+     "seed": 2147483648,
+     "text": "green and red and blue and red"
+    },
+    {
+     "seed": 4294967294,
+     "text": "yellow and yellow and green and red"
+    },
+    {
+     "seed": 4294967295,
+     "text": "blue and red and yellow and green"
+    }
+   ]
+  },
+  {
+   "id": "wc_nested",
+   "files": {
+    "colors.txt": "red\ngreen\nblue\nyellow",
+    "outfit.txt": "a __colors__ shirt\na __colors__ hat and __colors__ shoes\nnothing"
+   },
+   "template": "wearing __outfit__, __outfit__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "wearing nothing, a blue hat and yellow shoes"
+    },
+    {
+     "seed": 1,
+     "text": "wearing nothing, a blue hat and green shoes"
+    },
+    {
+     "seed": 2,
+     "text": "wearing a yellow hat and red shoes, nothing"
+    },
+    {
+     "seed": 3,
+     "text": "wearing nothing, nothing"
+    },
+    {
+     "seed": 4,
+     "text": "wearing a blue hat and yellow shoes, a blue shirt"
+    },
+    {
+     "seed": 5,
+     "text": "wearing nothing, a green hat and green shoes"
+    },
+    {
+     "seed": 6,
+     "text": "wearing nothing, a yellow shirt"
+    },
+    {
+     "seed": 7,
+     "text": "wearing a blue shirt, a green hat and green shoes"
+    },
+    {
+     "seed": 8,
+     "text": "wearing nothing, a green hat and red shoes"
+    },
+    {
+     "seed": 9,
+     "text": "wearing nothing, a red hat and blue shoes"
+    },
+    {
+     "seed": 10,
+     "text": "wearing nothing, nothing"
+    },
+    {
+     "seed": 11,
+     "text": "wearing a red shirt, a green hat and blue shoes"
+    },
+    {
+     "seed": 42,
+     "text": "wearing a green hat and green shoes, a green shirt"
+    },
+    {
+     "seed": 99,
+     "text": "wearing nothing, a yellow hat and blue shoes"
+    },
+    {
+     "seed": 123,
+     "text": "wearing a yellow shirt, nothing"
+    },
+    {
+     "seed": 777,
+     "text": "wearing a blue shirt, a blue hat and red shoes"
+    },
+    {
+     "seed": 1000,
+     "text": "wearing nothing, nothing"
+    },
+    {
+     "seed": 31337,
+     "text": "wearing nothing, a blue shirt"
+    },
+    {
+     "seed": 65535,
+     "text": "wearing nothing, nothing"
+    },
+    {
+     "seed": 65536,
+     "text": "wearing nothing, a red hat and yellow shoes"
+    },
+    {
+     "seed": 2147483647,
+     "text": "wearing nothing, nothing"
+    },
+    {
+     "seed": 2147483648,
+     "text": "wearing a green hat and blue shoes, a red hat and blue shoes"
+    },
+    {
+     "seed": 4294967294,
+     "text": "wearing a red hat and red shoes, a red hat and yellow shoes"
+    },
+    {
+     "seed": 4294967295,
+     "text": "wearing a yellow hat and yellow shoes, nothing"
+    }
+   ]
+  },
+  {
+   "id": "wc_subfolder_alias",
+   "files": {
+    "people/hair.txt": "long hair\nshort hair\nbraids",
+    "people/eyes.txt": "blue\nbrown\ngreen",
+    "eyes.txt": "TOP-LEVEL EYES"
+   },
+   "template": "__people/hair__ with __eyes__ / __people/eyes__ / __hair__ / __people\\hair__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "braids with TOP-LEVEL EYES / green / short hair / braids"
+    },
+    {
+     "seed": 1,
+     "text": "short hair with TOP-LEVEL EYES / brown / short hair / short hair"
+    },
+    {
+     "seed": 2,
+     "text": "braids with TOP-LEVEL EYES / blue / long hair / short hair"
+    },
+    {
+     "seed": 3,
+     "text": "short hair with TOP-LEVEL EYES / brown / long hair / braids"
+    },
+    {
+     "seed": 4,
+     "text": "long hair with TOP-LEVEL EYES / blue / braids / short hair"
+    },
+    {
+     "seed": 5,
+     "text": "long hair with TOP-LEVEL EYES / green / short hair / braids"
+    },
+    {
+     "seed": 6,
+     "text": "short hair with TOP-LEVEL EYES / brown / long hair / braids"
+    },
+    {
+     "seed": 7,
+     "text": "long hair with TOP-LEVEL EYES / blue / braids / long hair"
+    },
+    {
+     "seed": 8,
+     "text": "braids with TOP-LEVEL EYES / blue / short hair / long hair"
+    },
+    {
+     "seed": 9,
+     "text": "braids with TOP-LEVEL EYES / green / long hair / long hair"
+    },
+    {
+     "seed": 10,
+     "text": "long hair with TOP-LEVEL EYES / green / long hair / long hair"
+    },
+    {
+     "seed": 11,
+     "text": "short hair with TOP-LEVEL EYES / green / short hair / long hair"
+    },
+    {
+     "seed": 42,
+     "text": "braids with TOP-LEVEL EYES / brown / braids / long hair"
+    },
+    {
+     "seed": 99,
+     "text": "short hair with TOP-LEVEL EYES / blue / braids / long hair"
+    },
+    {
+     "seed": 123,
+     "text": "braids with TOP-LEVEL EYES / blue / short hair / braids"
+    },
+    {
+     "seed": 777,
+     "text": "short hair with TOP-LEVEL EYES / brown / braids / long hair"
+    },
+    {
+     "seed": 1000,
+     "text": "long hair with TOP-LEVEL EYES / green / long hair / braids"
+    },
+    {
+     "seed": 31337,
+     "text": "short hair with TOP-LEVEL EYES / blue / short hair / long hair"
+    },
+    {
+     "seed": 65535,
+     "text": "long hair with TOP-LEVEL EYES / brown / long hair / braids"
+    },
+    {
+     "seed": 65536,
+     "text": "short hair with TOP-LEVEL EYES / green / short hair / braids"
+    },
+    {
+     "seed": 2147483647,
+     "text": "braids with TOP-LEVEL EYES / blue / short hair / long hair"
+    },
+    {
+     "seed": 2147483648,
+     "text": "long hair with TOP-LEVEL EYES / green / short hair / braids"
+    },
+    {
+     "seed": 4294967294,
+     "text": "braids with TOP-LEVEL EYES / brown / long hair / braids"
+    },
+    {
+     "seed": 4294967295,
+     "text": "braids with TOP-LEVEL EYES / green / long hair / braids"
+    }
+   ]
+  },
+  {
+   "id": "wc_alias_first_sorted",
+   "files": {
+    "b/x.txt": "from b",
+    "a/x.txt": "from a",
+    "a/sub/y.txt": "deep y"
+   },
+   "template": "__x__ | __b/x__ | __y__ | __sub/y__ | __a/sub/y__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 1,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 2,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 3,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 4,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 5,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 6,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 7,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 8,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 9,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 10,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 11,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 42,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 99,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 123,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 777,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 1000,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 31337,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 65535,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 65536,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 2147483647,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 2147483648,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 4294967294,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    },
+    {
+     "seed": 4294967295,
+     "text": "from a | from b | deep y | [Missing: __sub/y__] | deep y"
+    }
+   ]
+  },
+  {
+   "id": "wc_subfolders_off",
+   "files": {
+    "people/hair.txt": "long hair\nshort hair",
+    "top.txt": "top line"
+   },
+   "template": "__top__ __hair__ __people/hair__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": false,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 1,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 2,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 3,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 4,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 5,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 6,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 7,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 8,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 9,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 10,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 11,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 42,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 99,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 123,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 777,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 1000,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 31337,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 65535,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 65536,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "top line [Missing: __hair__] [Missing: __people/hair__]"
+    }
+   ]
+  },
+  {
+   "id": "missing",
+   "files": {
+    "colors.txt": "red\ngreen"
+   },
+   "template": "__nope__ and __colors__ and __dir/nope__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 1,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 2,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 3,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 4,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 5,
+     "text": "[Missing: __nope__] and green and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 6,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 7,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 8,
+     "text": "[Missing: __nope__] and green and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 9,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 10,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 11,
+     "text": "[Missing: __nope__] and green and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 42,
+     "text": "[Missing: __nope__] and green and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 99,
+     "text": "[Missing: __nope__] and green and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 123,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 777,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 1000,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 31337,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 65535,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 65536,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[Missing: __nope__] and red and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[Missing: __nope__] and green and [Missing: __dir/nope__]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[Missing: __nope__] and green and [Missing: __dir/nope__]"
+    }
+   ]
+  },
+  {
+   "id": "empty_file",
+   "files": {
+    "empty.txt": "\n   \n# only a comment\n",
+    "blank.txt": ""
+   },
+   "template": "[__empty__] [__blank__] [{2$$__empty__}]",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 1,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 2,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 3,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 4,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 5,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 6,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 7,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 8,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 9,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 10,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 11,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 42,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 99,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 123,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 777,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 1000,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 31337,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 65535,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 65536,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[[Empty: __empty__]] [[Empty: __blank__]] []"
+    }
+   ]
+  },
+  {
+   "id": "circular_files",
+   "files": {
+    "a.txt": "A then __b__\nA alone",
+    "b.txt": "B then __a__\nB alone",
+    "loop.txt": "x __loop__"
+   },
+   "template": "__a__ / __loop__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 1,
+     "text": "A then B then [Circular: __a__] / x [Circular: __loop__]"
+    },
+    {
+     "seed": 2,
+     "text": "A alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 3,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 4,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 5,
+     "text": "A alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 6,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 7,
+     "text": "A then B then [Circular: __a__] / x [Circular: __loop__]"
+    },
+    {
+     "seed": 8,
+     "text": "A alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 9,
+     "text": "A alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 10,
+     "text": "A then B then [Circular: __a__] / x [Circular: __loop__]"
+    },
+    {
+     "seed": 11,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 42,
+     "text": "A alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 99,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 123,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 777,
+     "text": "A then B then [Circular: __a__] / x [Circular: __loop__]"
+    },
+    {
+     "seed": 1000,
+     "text": "A alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 31337,
+     "text": "A alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 65535,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 65536,
+     "text": "A alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "A then B then [Circular: __a__] / x [Circular: __loop__]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "A then B alone / x [Circular: __loop__]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "A then B then [Circular: __a__] / x [Circular: __loop__]"
+    }
+   ]
+  },
+  {
+   "id": "depth_limit",
+   "files": {
+    "l0.txt": "0 __l1__",
+    "l1.txt": "1 __l2__",
+    "l2.txt": "2 __l3__",
+    "l3.txt": "3 __l4__",
+    "l4.txt": "4 __l5__",
+    "l5.txt": "5 __l6__",
+    "l6.txt": "6 __l7__",
+    "l7.txt": "7 __l8__",
+    "l8.txt": "8 __l9__",
+    "l9.txt": "9 __l10__",
+    "l10.txt": "10 __l11__",
+    "l11.txt": "11 __l12__",
+    "l12.txt": "12 __l13__",
+    "l13.txt": "13 __l14__",
+    "l14.txt": "14 __l15__",
+    "l15.txt": "15 __l16__",
+    "l16.txt": "16 __l17__",
+    "l17.txt": "17 __l18__",
+    "l18.txt": "18 __l19__",
+    "l19.txt": "19 __l20__",
+    "l20.txt": "20 __l21__",
+    "l21.txt": "21 __l22__",
+    "l22.txt": "22 __l23__",
+    "l23.txt": "23 __l24__",
+    "l24.txt": "24 __l25__",
+    "l25.txt": "25 __l26__",
+    "l26.txt": "26 __l27__",
+    "l27.txt": "27 __l28__",
+    "l28.txt": "28 __l29__",
+    "l29.txt": "29 __l30__",
+    "l30.txt": "30 __l31__",
+    "l31.txt": "31 end"
+   },
+   "template": "__l0__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 1,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 2,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 3,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 4,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 5,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 6,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 7,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 8,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 9,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 10,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 11,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 42,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 99,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 123,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 777,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 1000,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 31337,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 65535,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 65536,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 [Circular: __l30__]"
+    }
+   ]
+  },
+  {
+   "id": "tag_edges",
+   "files": {
+    "colors.txt": "red\ngreen\nblue",
+    "a_b.txt": "underscored"
+   },
+   "template": "___colors___ __colors__$x __a_b__ __ __ ____ _colors_ __colors$__ __col ors__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 1,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 2,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 3,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 4,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 5,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 6,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 7,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 8,
+     "text": "[Missing: ___colors__]_ blue$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 9,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 10,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 11,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 42,
+     "text": "[Missing: ___colors__]_ blue$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 99,
+     "text": "[Missing: ___colors__]_ blue$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 123,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 777,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 1000,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 31337,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 65535,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 65536,
+     "text": "[Missing: ___colors__]_ red$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[Missing: ___colors__]_ blue$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[Missing: ___colors__]_ green$x underscored __ __ ____ _colors_ __colors$__ __col ors__"
+    }
+   ]
+  },
+  {
+   "id": "inline_basic",
+   "files": {},
+   "template": "{a|b|c} {x|y} {only} {} {|} {a|}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "b y only"
+    },
+    {
+     "seed": 1,
+     "text": "b x only a"
+    },
+    {
+     "seed": 2,
+     "text": "a y only a"
+    },
+    {
+     "seed": 3,
+     "text": "b x only"
+    },
+    {
+     "seed": 4,
+     "text": "a x only a"
+    },
+    {
+     "seed": 5,
+     "text": "a x only a"
+    },
+    {
+     "seed": 6,
+     "text": "a x only a"
+    },
+    {
+     "seed": 7,
+     "text": "b x only"
+    },
+    {
+     "seed": 8,
+     "text": "b x only"
+    },
+    {
+     "seed": 9,
+     "text": "c y only"
+    },
+    {
+     "seed": 10,
+     "text": "a y only"
+    },
+    {
+     "seed": 11,
+     "text": "c y only"
+    },
+    {
+     "seed": 42,
+     "text": "c y only a"
+    },
+    {
+     "seed": 99,
+     "text": "a x only a"
+    },
+    {
+     "seed": 123,
+     "text": "b x only a"
+    },
+    {
+     "seed": 777,
+     "text": "a y only a"
+    },
+    {
+     "seed": 1000,
+     "text": "c x only a"
+    },
+    {
+     "seed": 31337,
+     "text": "c y only a"
+    },
+    {
+     "seed": 65535,
+     "text": "c y only a"
+    },
+    {
+     "seed": 65536,
+     "text": "a x only"
+    },
+    {
+     "seed": 2147483647,
+     "text": "c y only"
+    },
+    {
+     "seed": 2147483648,
+     "text": "b x only a"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a x only"
+    },
+    {
+     "seed": 4294967295,
+     "text": "c y only a"
+    }
+   ]
+  },
+  {
+   "id": "inline_nested",
+   "files": {
+    "colors.txt": "red\ngreen\nblue\nyellow"
+   },
+   "template": "{a {b|c {d|e}}|f|__colors__ {g|h}} and {__colors__|plain}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "f and plain"
+    },
+    {
+     "seed": 1,
+     "text": "f and yellow"
+    },
+    {
+     "seed": 2,
+     "text": "a c d and plain"
+    },
+    {
+     "seed": 3,
+     "text": "f and blue"
+    },
+    {
+     "seed": 4,
+     "text": "a c e and green"
+    },
+    {
+     "seed": 5,
+     "text": "a b and blue"
+    },
+    {
+     "seed": 6,
+     "text": "a b and green"
+    },
+    {
+     "seed": 7,
+     "text": "f and yellow"
+    },
+    {
+     "seed": 8,
+     "text": "f and green"
+    },
+    {
+     "seed": 9,
+     "text": "blue g and plain"
+    },
+    {
+     "seed": 10,
+     "text": "a c e and plain"
+    },
+    {
+     "seed": 11,
+     "text": "yellow h and plain"
+    },
+    {
+     "seed": 42,
+     "text": "yellow g and plain"
+    },
+    {
+     "seed": 99,
+     "text": "a c e and red"
+    },
+    {
+     "seed": 123,
+     "text": "f and red"
+    },
+    {
+     "seed": 777,
+     "text": "a c d and plain"
+    },
+    {
+     "seed": 1000,
+     "text": "red h and yellow"
+    },
+    {
+     "seed": 31337,
+     "text": "green h and plain"
+    },
+    {
+     "seed": 65535,
+     "text": "yellow h and plain"
+    },
+    {
+     "seed": 65536,
+     "text": "a c e and yellow"
+    },
+    {
+     "seed": 2147483647,
+     "text": "blue h and plain"
+    },
+    {
+     "seed": 2147483648,
+     "text": "f and green"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a b and blue"
+    },
+    {
+     "seed": 4294967295,
+     "text": "green g and plain"
+    }
+   ]
+  },
+  {
+   "id": "inline_off",
+   "files": {},
+   "template": "{a|b} {2$$x|y}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 1,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 2,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 3,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 4,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 5,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 6,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 7,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 8,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 9,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 10,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 11,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 42,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 99,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 123,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 777,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 1000,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 31337,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 65535,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 65536,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 2147483647,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 2147483648,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 4294967294,
+     "text": "{a|b} {2$x|y}"
+    },
+    {
+     "seed": 4294967295,
+     "text": "{a|b} {2$x|y}"
+    }
+   ]
+  },
+  {
+   "id": "inline_unclosed",
+   "files": {},
+   "template": "start {a|b and {c|d} end",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 1,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 2,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 3,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 4,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 5,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 6,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 7,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 8,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 9,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 10,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 11,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 42,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 99,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 123,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 777,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 1000,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 31337,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 65535,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 65536,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 2147483647,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 2147483648,
+     "text": "start {a|b and d end"
+    },
+    {
+     "seed": 4294967294,
+     "text": "start {a|b and c end"
+    },
+    {
+     "seed": 4294967295,
+     "text": "start {a|b and d end"
+    }
+   ]
+  },
+  {
+   "id": "inline_in_file",
+   "files": {
+    "mood.txt": "{happy|sad} face\n{2$$ & $$red|green|blue} lights\n{[a|b]|c}"
+   },
+   "template": "__mood__ ; __mood__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "red & blue lights ; sad face"
+    },
+    {
+     "seed": 1,
+     "text": "red & green lights ; sad face"
+    },
+    {
+     "seed": 2,
+     "text": "green & blue lights ; happy face"
+    },
+    {
+     "seed": 3,
+     "text": "green & blue lights ; sad face"
+    },
+    {
+     "seed": 4,
+     "text": "green & blue lights ; [a|b]"
+    },
+    {
+     "seed": 5,
+     "text": "c ; red & green lights"
+    },
+    {
+     "seed": 6,
+     "text": "[a|b] ; c"
+    },
+    {
+     "seed": 7,
+     "text": "green & blue lights ; green & blue lights"
+    },
+    {
+     "seed": 8,
+     "text": "sad face ; red & green lights"
+    },
+    {
+     "seed": 9,
+     "text": "sad face ; red & green lights"
+    },
+    {
+     "seed": 10,
+     "text": "c ; sad face"
+    },
+    {
+     "seed": 11,
+     "text": "green & blue lights ; [a|b]"
+    },
+    {
+     "seed": 42,
+     "text": "happy face ; green & blue lights"
+    },
+    {
+     "seed": 99,
+     "text": "red & green lights ; c"
+    },
+    {
+     "seed": 123,
+     "text": "c ; [a|b]"
+    },
+    {
+     "seed": 777,
+     "text": "[a|b] ; green & blue lights"
+    },
+    {
+     "seed": 1000,
+     "text": "red & blue lights ; red & blue lights"
+    },
+    {
+     "seed": 31337,
+     "text": "red & green lights ; [a|b]"
+    },
+    {
+     "seed": 65535,
+     "text": "red & blue lights ; red & blue lights"
+    },
+    {
+     "seed": 65536,
+     "text": "sad face ; red & blue lights"
+    },
+    {
+     "seed": 2147483647,
+     "text": "happy face ; [a|b]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "green & blue lights ; red & blue lights"
+    },
+    {
+     "seed": 4294967294,
+     "text": "red & green lights ; [a|b]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[a|b] ; [a|b]"
+    }
+   ]
+  },
+  {
+   "id": "pipe_depth_square",
+   "files": {},
+   "template": "{[cat|dog]|bird}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 1,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 2,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 3,
+     "text": "bird"
+    },
+    {
+     "seed": 4,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 5,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 6,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 7,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 8,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 9,
+     "text": "bird"
+    },
+    {
+     "seed": 10,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 11,
+     "text": "bird"
+    },
+    {
+     "seed": 42,
+     "text": "bird"
+    },
+    {
+     "seed": 99,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 123,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 777,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 1000,
+     "text": "bird"
+    },
+    {
+     "seed": 31337,
+     "text": "bird"
+    },
+    {
+     "seed": 65535,
+     "text": "bird"
+    },
+    {
+     "seed": 65536,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "bird"
+    },
+    {
+     "seed": 2147483648,
+     "text": "bird"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[cat|dog]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "bird"
+    }
+   ]
+  },
+  {
+   "id": "pipe_depth_round",
+   "files": {},
+   "template": "{(a|b)|c}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 1,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 2,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 3,
+     "text": "c"
+    },
+    {
+     "seed": 4,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 5,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 6,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 7,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 8,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 9,
+     "text": "c"
+    },
+    {
+     "seed": 10,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 11,
+     "text": "c"
+    },
+    {
+     "seed": 42,
+     "text": "c"
+    },
+    {
+     "seed": 99,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 123,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 777,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 1000,
+     "text": "c"
+    },
+    {
+     "seed": 31337,
+     "text": "c"
+    },
+    {
+     "seed": 65535,
+     "text": "c"
+    },
+    {
+     "seed": 65536,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 2147483647,
+     "text": "c"
+    },
+    {
+     "seed": 2147483648,
+     "text": "c"
+    },
+    {
+     "seed": 4294967294,
+     "text": "(a|b)"
+    },
+    {
+     "seed": 4294967295,
+     "text": "c"
+    }
+   ]
+  },
+  {
+   "id": "pipe_unbalanced_closer",
+   "files": {},
+   "template": "{x]|y} {x)|y} {(a]|b} {[a|b}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "x] y b [a|b"
+    },
+    {
+     "seed": 1,
+     "text": "x] x) (a] [a|b"
+    },
+    {
+     "seed": 2,
+     "text": "x] y (a] [a|b"
+    },
+    {
+     "seed": 3,
+     "text": "y x) b [a|b"
+    },
+    {
+     "seed": 4,
+     "text": "x] x) b [a|b"
+    },
+    {
+     "seed": 5,
+     "text": "x] x) b [a|b"
+    },
+    {
+     "seed": 6,
+     "text": "x] x) b [a|b"
+    },
+    {
+     "seed": 7,
+     "text": "x] x) b [a|b"
+    },
+    {
+     "seed": 8,
+     "text": "x] x) (a] [a|b"
+    },
+    {
+     "seed": 9,
+     "text": "y y (a] [a|b"
+    },
+    {
+     "seed": 10,
+     "text": "x] y b [a|b"
+    },
+    {
+     "seed": 11,
+     "text": "y y (a] [a|b"
+    },
+    {
+     "seed": 42,
+     "text": "y y (a] [a|b"
+    },
+    {
+     "seed": 99,
+     "text": "x] x) b [a|b"
+    },
+    {
+     "seed": 123,
+     "text": "x] x) b [a|b"
+    },
+    {
+     "seed": 777,
+     "text": "x] y (a] [a|b"
+    },
+    {
+     "seed": 1000,
+     "text": "y x) b [a|b"
+    },
+    {
+     "seed": 31337,
+     "text": "y y b [a|b"
+    },
+    {
+     "seed": 65535,
+     "text": "y y (a] [a|b"
+    },
+    {
+     "seed": 65536,
+     "text": "x] x) (a] [a|b"
+    },
+    {
+     "seed": 2147483647,
+     "text": "y y (a] [a|b"
+    },
+    {
+     "seed": 2147483648,
+     "text": "y x) (a] [a|b"
+    },
+    {
+     "seed": 4294967294,
+     "text": "x] x) b [a|b"
+    },
+    {
+     "seed": 4294967295,
+     "text": "y y b [a|b"
+    }
+   ]
+  },
+  {
+   "id": "pipe_lora",
+   "files": {},
+   "template": "{<lora:n:[1@0, 0.5@10]>|z} {a < b|c} {[x:y:0.5]|((w|v))|u}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "<lora:n:[1@0, 0.5@10]> c ((w|v))"
+    },
+    {
+     "seed": 1,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b ((w|v))"
+    },
+    {
+     "seed": 2,
+     "text": "<lora:n:[1@0, 0.5@10]> c [x:y:0.5]"
+    },
+    {
+     "seed": 3,
+     "text": "z a < b ((w|v))"
+    },
+    {
+     "seed": 4,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b u"
+    },
+    {
+     "seed": 5,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b u"
+    },
+    {
+     "seed": 6,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b u"
+    },
+    {
+     "seed": 7,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b u"
+    },
+    {
+     "seed": 8,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b ((w|v))"
+    },
+    {
+     "seed": 9,
+     "text": "z c [x:y:0.5]"
+    },
+    {
+     "seed": 10,
+     "text": "<lora:n:[1@0, 0.5@10]> c u"
+    },
+    {
+     "seed": 11,
+     "text": "z c ((w|v))"
+    },
+    {
+     "seed": 42,
+     "text": "z c [x:y:0.5]"
+    },
+    {
+     "seed": 99,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b u"
+    },
+    {
+     "seed": 123,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b u"
+    },
+    {
+     "seed": 777,
+     "text": "<lora:n:[1@0, 0.5@10]> c [x:y:0.5]"
+    },
+    {
+     "seed": 1000,
+     "text": "z a < b u"
+    },
+    {
+     "seed": 31337,
+     "text": "z c ((w|v))"
+    },
+    {
+     "seed": 65535,
+     "text": "z c [x:y:0.5]"
+    },
+    {
+     "seed": 65536,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b [x:y:0.5]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "z c [x:y:0.5]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "z a < b [x:y:0.5]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "<lora:n:[1@0, 0.5@10]> a < b u"
+    },
+    {
+     "seed": 4294967295,
+     "text": "z c u"
+    }
+   ]
+  },
+  {
+   "id": "pipe_depth_with_nested_choice",
+   "files": {
+    "colors.txt": "red\ngreen"
+   },
+   "template": "{[{a|b}|__colors__]|c} {(x {y|z})|w}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[a|green] w"
+    },
+    {
+     "seed": 1,
+     "text": "[b|green] (x y)"
+    },
+    {
+     "seed": 2,
+     "text": "[b|green] w"
+    },
+    {
+     "seed": 3,
+     "text": "c (x z)"
+    },
+    {
+     "seed": 4,
+     "text": "[b|green] (x y)"
+    },
+    {
+     "seed": 5,
+     "text": "[a|green] (x y)"
+    },
+    {
+     "seed": 6,
+     "text": "[a|red] (x y)"
+    },
+    {
+     "seed": 7,
+     "text": "[a|red] (x y)"
+    },
+    {
+     "seed": 8,
+     "text": "[b|green] (x y)"
+    },
+    {
+     "seed": 9,
+     "text": "c w"
+    },
+    {
+     "seed": 10,
+     "text": "[b|red] w"
+    },
+    {
+     "seed": 11,
+     "text": "c w"
+    },
+    {
+     "seed": 42,
+     "text": "c w"
+    },
+    {
+     "seed": 99,
+     "text": "[b|red] (x z)"
+    },
+    {
+     "seed": 123,
+     "text": "[b|green] (x z)"
+    },
+    {
+     "seed": 777,
+     "text": "[b|red] w"
+    },
+    {
+     "seed": 1000,
+     "text": "c (x z)"
+    },
+    {
+     "seed": 31337,
+     "text": "c w"
+    },
+    {
+     "seed": 65535,
+     "text": "c w"
+    },
+    {
+     "seed": 65536,
+     "text": "[b|red] (x y)"
+    },
+    {
+     "seed": 2147483647,
+     "text": "c w"
+    },
+    {
+     "seed": 2147483648,
+     "text": "c (x z)"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[a|red] (x z)"
+    },
+    {
+     "seed": 4294967295,
+     "text": "c w"
+    }
+   ]
+  },
+  {
+   "id": "multi_range",
+   "files": {},
+   "template": "{2-3$$, $$a|b|c|d|e}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "d, e"
+    },
+    {
+     "seed": 1,
+     "text": "a, b, e"
+    },
+    {
+     "seed": 2,
+     "text": "a, d"
+    },
+    {
+     "seed": 3,
+     "text": "b, e"
+    },
+    {
+     "seed": 4,
+     "text": "a, d, e"
+    },
+    {
+     "seed": 5,
+     "text": "a, b"
+    },
+    {
+     "seed": 6,
+     "text": "a, b"
+    },
+    {
+     "seed": 7,
+     "text": "c, e"
+    },
+    {
+     "seed": 8,
+     "text": "a, b, d"
+    },
+    {
+     "seed": 9,
+     "text": "d, e"
+    },
+    {
+     "seed": 10,
+     "text": "a, c"
+    },
+    {
+     "seed": 11,
+     "text": "a, b, e"
+    },
+    {
+     "seed": 42,
+     "text": "a, e"
+    },
+    {
+     "seed": 99,
+     "text": "b, d, e"
+    },
+    {
+     "seed": 123,
+     "text": "b, c"
+    },
+    {
+     "seed": 777,
+     "text": "b, c, d"
+    },
+    {
+     "seed": 1000,
+     "text": "b, e"
+    },
+    {
+     "seed": 31337,
+     "text": "a, c, e"
+    },
+    {
+     "seed": 65535,
+     "text": "b, c"
+    },
+    {
+     "seed": 65536,
+     "text": "b, c"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a, c"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a, c, e"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a, c"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a, c, e"
+    }
+   ]
+  },
+  {
+   "id": "multi_sep_and_reversed",
+   "files": {},
+   "template": "{2$$ and $$a|b|c} / {3-1$$a|b|c|d} / {2$$ · $$α|β|γ}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "b and c / d / α · γ"
+    },
+    {
+     "seed": 1,
+     "text": "a and c / a / β · γ"
+    },
+    {
+     "seed": 2,
+     "text": "a and b / a, c, d / α · γ"
+    },
+    {
+     "seed": 3,
+     "text": "a and c / d / β · γ"
+    },
+    {
+     "seed": 4,
+     "text": "a and c / b, d / β · γ"
+    },
+    {
+     "seed": 5,
+     "text": "a and b / a / α · β"
+    },
+    {
+     "seed": 6,
+     "text": "a and b / c, d / α · γ"
+    },
+    {
+     "seed": 7,
+     "text": "b and c / a, b, c / α · γ"
+    },
+    {
+     "seed": 8,
+     "text": "a and c / a, c / α · β"
+    },
+    {
+     "seed": 9,
+     "text": "b and c / b, d / α · γ"
+    },
+    {
+     "seed": 10,
+     "text": "a and b / b, c / α · β"
+    },
+    {
+     "seed": 11,
+     "text": "a and c / a, c, d / α · β"
+    },
+    {
+     "seed": 42,
+     "text": "a and c / b, c, d / α · β"
+    },
+    {
+     "seed": 99,
+     "text": "a and c / c / β · γ"
+    },
+    {
+     "seed": 123,
+     "text": "a and b / b, d / β · γ"
+    },
+    {
+     "seed": 777,
+     "text": "a and b / b, d / β · γ"
+    },
+    {
+     "seed": 1000,
+     "text": "a and c / a, b / α · γ"
+    },
+    {
+     "seed": 31337,
+     "text": "a and c / a, b / β · γ"
+    },
+    {
+     "seed": 65535,
+     "text": "a and b / a / α · γ"
+    },
+    {
+     "seed": 65536,
+     "text": "a and b / a, c / β · γ"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a and b / b / β · γ"
+    },
+    {
+     "seed": 2147483648,
+     "text": "b and c / a / α · β"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a and b / b, c, d / α · β"
+    },
+    {
+     "seed": 4294967295,
+     "text": "b and c / d / α · β"
+    }
+   ]
+  },
+  {
+   "id": "multi_from_file",
+   "files": {
+    "props.txt": "a sword\na shield\na lamp\na map\na rope"
+   },
+   "template": "{2$$__props__} | {2$$; $$__props__} | {1-4$$__props__}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "a map, a rope | a sword; a rope | a sword, a rope"
+    },
+    {
+     "seed": 1,
+     "text": "a shield, a rope | a shield; a rope | a map, a rope"
+    },
+    {
+     "seed": 2,
+     "text": "a sword, a map | a sword; a map | a map"
+    },
+    {
+     "seed": 3,
+     "text": "a shield, a rope | a lamp; a map | a sword, a shield, a map, a rope"
+    },
+    {
+     "seed": 4,
+     "text": "a sword, a rope | a shield; a map | a sword, a lamp, a map"
+    },
+    {
+     "seed": 5,
+     "text": "a sword, a shield | a shield; a map | a sword"
+    },
+    {
+     "seed": 6,
+     "text": "a sword, a shield | a lamp; a rope | a sword, a shield, a map, a rope"
+    },
+    {
+     "seed": 7,
+     "text": "a lamp, a rope | a sword; a lamp | a sword, a map, a rope"
+    },
+    {
+     "seed": 8,
+     "text": "a shield, a map | a sword; a lamp | a sword, a shield, a lamp"
+    },
+    {
+     "seed": 9,
+     "text": "a map, a rope | a shield; a rope | a rope"
+    },
+    {
+     "seed": 10,
+     "text": "a sword, a lamp | a shield; a map | a shield, a lamp"
+    },
+    {
+     "seed": 11,
+     "text": "a shield, a rope | a map; a rope | a shield"
+    },
+    {
+     "seed": 42,
+     "text": "a sword, a rope | a shield; a lamp | a map"
+    },
+    {
+     "seed": 99,
+     "text": "a shield, a rope | a shield; a lamp | a map"
+    },
+    {
+     "seed": 123,
+     "text": "a shield, a lamp | a shield; a rope | a shield, a lamp, a rope"
+    },
+    {
+     "seed": 777,
+     "text": "a shield, a lamp | a shield; a rope | a rope"
+    },
+    {
+     "seed": 1000,
+     "text": "a shield, a rope | a sword; a shield | a sword, a shield, a lamp, a map"
+    },
+    {
+     "seed": 31337,
+     "text": "a sword, a rope | a sword; a shield | a lamp, a map"
+    },
+    {
+     "seed": 65535,
+     "text": "a shield, a lamp | a sword; a shield | a sword, a shield, a lamp, a map"
+    },
+    {
+     "seed": 65536,
+     "text": "a shield, a lamp | a shield; a map | a shield, a map, a rope"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a sword, a lamp | a shield; a lamp | a shield, a lamp, a map, a rope"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a lamp, a rope | a sword; a lamp | a shield, a lamp, a rope"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a sword, a lamp | a lamp; a map | a sword, a shield, a lamp, a rope"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a lamp, a rope | a shield; a map | a sword, a shield"
+    }
+   ]
+  },
+  {
+   "id": "multi_more_than_pool",
+   "files": {
+    "small.txt": "one\ntwo"
+   },
+   "template": "{5$$a|b} | {4$$__small__} | {3-9$$x|y|z} | {2$$__nope__}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 1,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 2,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 3,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 4,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 5,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 6,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 7,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 8,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 9,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 10,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 11,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 42,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 99,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 123,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 777,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 1000,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 31337,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 65535,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 65536,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a, b | one, two | x, y, z | [Missing: __nope__]"
+    }
+   ]
+  },
+  {
+   "id": "multi_odd_headers",
+   "files": {},
+   "template": "{2$$} {2$${a|b}|c|d} {0$$a|b} {10-$$a|b} {2$$x$$} {2$$a$$b|c}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "b, d 10-$a bac"
+    },
+    {
+     "seed": 1,
+     "text": "a, d 10-$a bac"
+    },
+    {
+     "seed": 2,
+     "text": "a, d 10-$a bac"
+    },
+    {
+     "seed": 3,
+     "text": "c, d 10-$a bac"
+    },
+    {
+     "seed": 4,
+     "text": "a, d 10-$a bac"
+    },
+    {
+     "seed": 5,
+     "text": "a, d 10-$a bac"
+    },
+    {
+     "seed": 6,
+     "text": "c, d 10-$a bac"
+    },
+    {
+     "seed": 7,
+     "text": "a, c 10-$a bac"
+    },
+    {
+     "seed": 8,
+     "text": "a, c b bac"
+    },
+    {
+     "seed": 9,
+     "text": "a, d 10-$a bac"
+    },
+    {
+     "seed": 10,
+     "text": "b, c 10-$a bac"
+    },
+    {
+     "seed": 11,
+     "text": "c, d b bac"
+    },
+    {
+     "seed": 42,
+     "text": "a, c 10-$a bac"
+    },
+    {
+     "seed": 99,
+     "text": "b, c b bac"
+    },
+    {
+     "seed": 123,
+     "text": "b, d 10-$a bac"
+    },
+    {
+     "seed": 777,
+     "text": "b, d b bac"
+    },
+    {
+     "seed": 1000,
+     "text": "b, c b bac"
+    },
+    {
+     "seed": 31337,
+     "text": "a, c b bac"
+    },
+    {
+     "seed": 65535,
+     "text": "a, c 10-$a bac"
+    },
+    {
+     "seed": 65536,
+     "text": "a, d b bac"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a, c b bac"
+    },
+    {
+     "seed": 2147483648,
+     "text": "b, c 10-$a bac"
+    },
+    {
+     "seed": 4294967294,
+     "text": "c, d b bac"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a, d b bac"
+    }
+   ]
+  },
+  {
+   "id": "multi_circular_file",
+   "files": {
+    "self.txt": "s {2$$__self__}\nplain"
+   },
+   "template": "{2$$__self__}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 1,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 2,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 3,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 4,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 5,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 6,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 7,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 8,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 9,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 10,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 11,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 42,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 99,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 123,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 777,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 1000,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 31337,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 65535,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 65536,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 2147483647,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 2147483648,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 4294967294,
+     "text": "s [Circular: __self__], plain"
+    },
+    {
+     "seed": 4294967295,
+     "text": "s [Circular: __self__], plain"
+    }
+   ]
+  },
+  {
+   "id": "weights_lines",
+   "files": {
+    "w.txt": "3:: common\n1:: rare\n0:: never\nplain\n  2 ::  spaced  \n0.3:: tiny\n2.5::big\n5::\n# 9:: commented"
+   },
+   "template": "__w__ __w__ __w__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": true
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "common common plain"
+    },
+    {
+     "seed": 1,
+     "text": "big rare big"
+    },
+    {
+     "seed": 2,
+     "text": "big common rare"
+    },
+    {
+     "seed": 3,
+     "text": "plain common big"
+    },
+    {
+     "seed": 4,
+     "text": "rare big spaced"
+    },
+    {
+     "seed": 5,
+     "text": "big rare spaced"
+    },
+    {
+     "seed": 6,
+     "text": "common common big"
+    },
+    {
+     "seed": 7,
+     "text": "big big common"
+    },
+    {
+     "seed": 8,
+     "text": "common plain rare"
+    },
+    {
+     "seed": 9,
+     "text": "big plain big"
+    },
+    {
+     "seed": 10,
+     "text": "spaced common big"
+    },
+    {
+     "seed": 11,
+     "text": "rare rare spaced"
+    },
+    {
+     "seed": 42,
+     "text": "spaced spaced common"
+    },
+    {
+     "seed": 99,
+     "text": "common big spaced"
+    },
+    {
+     "seed": 123,
+     "text": "plain plain spaced"
+    },
+    {
+     "seed": 777,
+     "text": "big spaced common"
+    },
+    {
+     "seed": 1000,
+     "text": "rare rare spaced"
+    },
+    {
+     "seed": 31337,
+     "text": "spaced spaced rare"
+    },
+    {
+     "seed": 65535,
+     "text": "common spaced spaced"
+    },
+    {
+     "seed": 65536,
+     "text": "plain rare big"
+    },
+    {
+     "seed": 2147483647,
+     "text": "tiny spaced big"
+    },
+    {
+     "seed": 2147483648,
+     "text": "common big rare"
+    },
+    {
+     "seed": 4294967294,
+     "text": "big big common"
+    },
+    {
+     "seed": 4294967295,
+     "text": "big plain spaced"
+    }
+   ]
+  },
+  {
+   "id": "weights_lines_off",
+   "files": {
+    "w.txt": "3:: common\n1:: rare\n0:: never\nplain"
+   },
+   "template": "__w__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "3:: common"
+    },
+    {
+     "seed": 1,
+     "text": "plain"
+    },
+    {
+     "seed": 2,
+     "text": "plain"
+    },
+    {
+     "seed": 3,
+     "text": "0:: never"
+    },
+    {
+     "seed": 4,
+     "text": "1:: rare"
+    },
+    {
+     "seed": 5,
+     "text": "plain"
+    },
+    {
+     "seed": 6,
+     "text": "1:: rare"
+    },
+    {
+     "seed": 7,
+     "text": "plain"
+    },
+    {
+     "seed": 8,
+     "text": "3:: common"
+    },
+    {
+     "seed": 9,
+     "text": "plain"
+    },
+    {
+     "seed": 10,
+     "text": "0:: never"
+    },
+    {
+     "seed": 11,
+     "text": "1:: rare"
+    },
+    {
+     "seed": 42,
+     "text": "0:: never"
+    },
+    {
+     "seed": 99,
+     "text": "3:: common"
+    },
+    {
+     "seed": 123,
+     "text": "1:: rare"
+    },
+    {
+     "seed": 777,
+     "text": "plain"
+    },
+    {
+     "seed": 1000,
+     "text": "1:: rare"
+    },
+    {
+     "seed": 31337,
+     "text": "0:: never"
+    },
+    {
+     "seed": 65535,
+     "text": "3:: common"
+    },
+    {
+     "seed": 65536,
+     "text": "1:: rare"
+    },
+    {
+     "seed": 2147483647,
+     "text": "0:: never"
+    },
+    {
+     "seed": 2147483648,
+     "text": "3:: common"
+    },
+    {
+     "seed": 4294967294,
+     "text": "plain"
+    },
+    {
+     "seed": 4294967295,
+     "text": "plain"
+    }
+   ]
+  },
+  {
+   "id": "weights_all_zero_file",
+   "files": {
+    "z.txt": "0:: a\n0:: b"
+   },
+   "template": "[__z__]",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": true
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 1,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 2,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 3,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 4,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 5,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 6,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 7,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 8,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 9,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 10,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 11,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 42,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 99,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 123,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 777,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 1000,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 31337,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 65535,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 65536,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[[Empty: __z__]]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[[Empty: __z__]]"
+    }
+   ]
+  },
+  {
+   "id": "weights_options",
+   "files": {},
+   "template": "{3::a|1::b|0::c} {0::x|0::y} {0.3::p|q} { 2 :: spaced|t} {5::|u}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": true
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "a y q spaced"
+    },
+    {
+     "seed": 1,
+     "text": "a x q spaced"
+    },
+    {
+     "seed": 2,
+     "text": "a y p spaced"
+    },
+    {
+     "seed": 3,
+     "text": "a x q spaced u"
+    },
+    {
+     "seed": 4,
+     "text": "a x q spaced"
+    },
+    {
+     "seed": 5,
+     "text": "a x q spaced"
+    },
+    {
+     "seed": 6,
+     "text": "a x q spaced"
+    },
+    {
+     "seed": 7,
+     "text": "a x q spaced"
+    },
+    {
+     "seed": 8,
+     "text": "a x q spaced"
+    },
+    {
+     "seed": 9,
+     "text": "b y q spaced"
+    },
+    {
+     "seed": 10,
+     "text": "a y q spaced"
+    },
+    {
+     "seed": 11,
+     "text": "a y q t"
+    },
+    {
+     "seed": 42,
+     "text": "b y p spaced"
+    },
+    {
+     "seed": 99,
+     "text": "a x q t u"
+    },
+    {
+     "seed": 123,
+     "text": "a x q spaced"
+    },
+    {
+     "seed": 777,
+     "text": "a y q t u"
+    },
+    {
+     "seed": 1000,
+     "text": "b x q t"
+    },
+    {
+     "seed": 31337,
+     "text": "a y q t u"
+    },
+    {
+     "seed": 65535,
+     "text": "b y p spaced"
+    },
+    {
+     "seed": 65536,
+     "text": "a x p t"
+    },
+    {
+     "seed": 2147483647,
+     "text": "b y p t u"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a x p spaced"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a x q t"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a y q t u"
+    }
+   ]
+  },
+  {
+   "id": "weights_options_off",
+   "files": {},
+   "template": "{3::a|1::b|0::c}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "1::b"
+    },
+    {
+     "seed": 1,
+     "text": "1::b"
+    },
+    {
+     "seed": 2,
+     "text": "3::a"
+    },
+    {
+     "seed": 3,
+     "text": "1::b"
+    },
+    {
+     "seed": 4,
+     "text": "3::a"
+    },
+    {
+     "seed": 5,
+     "text": "3::a"
+    },
+    {
+     "seed": 6,
+     "text": "3::a"
+    },
+    {
+     "seed": 7,
+     "text": "1::b"
+    },
+    {
+     "seed": 8,
+     "text": "1::b"
+    },
+    {
+     "seed": 9,
+     "text": "0::c"
+    },
+    {
+     "seed": 10,
+     "text": "3::a"
+    },
+    {
+     "seed": 11,
+     "text": "0::c"
+    },
+    {
+     "seed": 42,
+     "text": "0::c"
+    },
+    {
+     "seed": 99,
+     "text": "3::a"
+    },
+    {
+     "seed": 123,
+     "text": "1::b"
+    },
+    {
+     "seed": 777,
+     "text": "3::a"
+    },
+    {
+     "seed": 1000,
+     "text": "0::c"
+    },
+    {
+     "seed": 31337,
+     "text": "0::c"
+    },
+    {
+     "seed": 65535,
+     "text": "0::c"
+    },
+    {
+     "seed": 65536,
+     "text": "3::a"
+    },
+    {
+     "seed": 2147483647,
+     "text": "0::c"
+    },
+    {
+     "seed": 2147483648,
+     "text": "1::b"
+    },
+    {
+     "seed": 4294967294,
+     "text": "3::a"
+    },
+    {
+     "seed": 4294967295,
+     "text": "0::c"
+    }
+   ]
+  },
+  {
+   "id": "weights_multi",
+   "files": {
+    "w.txt": "3:: common\n1:: rare\n0:: never\nplain\n0.5:: half"
+   },
+   "template": "{2$$3::a|b|0::c|d|0.25::e} | {3$$__w__} | {2$$0::x|0::y}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": true
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "b, d | common, rare, half | x, y"
+    },
+    {
+     "seed": 1,
+     "text": "a, d | common, rare, half | x, y"
+    },
+    {
+     "seed": 2,
+     "text": "a, b | common, plain, half | x, y"
+    },
+    {
+     "seed": 3,
+     "text": "a, d | common, rare, plain | x, y"
+    },
+    {
+     "seed": 4,
+     "text": "a, d | common, plain, half | x, y"
+    },
+    {
+     "seed": 5,
+     "text": "a, b | common, rare, plain | x, y"
+    },
+    {
+     "seed": 6,
+     "text": "a, b | common, rare, half | x, y"
+    },
+    {
+     "seed": 7,
+     "text": "a, d | common, rare, plain | x, y"
+    },
+    {
+     "seed": 8,
+     "text": "a, d | common, rare, half | x, y"
+    },
+    {
+     "seed": 9,
+     "text": "b, e | common, rare, plain | x, y"
+    },
+    {
+     "seed": 10,
+     "text": "a, b | common, rare, plain | x, y"
+    },
+    {
+     "seed": 11,
+     "text": "a, d | common, rare, half | x, y"
+    },
+    {
+     "seed": 42,
+     "text": "a, e | common, rare, plain | x, y"
+    },
+    {
+     "seed": 99,
+     "text": "a, d | common, rare, half | x, y"
+    },
+    {
+     "seed": 123,
+     "text": "a, b | common, plain, half | x, y"
+    },
+    {
+     "seed": 777,
+     "text": "a, d | common, rare, half | x, y"
+    },
+    {
+     "seed": 1000,
+     "text": "a, e | common, rare, half | x, y"
+    },
+    {
+     "seed": 31337,
+     "text": "a, d | common, rare, plain | x, y"
+    },
+    {
+     "seed": 65535,
+     "text": "a, b | common, rare, half | x, y"
+    },
+    {
+     "seed": 65536,
+     "text": "a, b | common, rare, plain | x, y"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a, b | common, rare, plain | x, y"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a, e | common, rare, plain | x, y"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a, b | common, rare, plain | x, y"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a, e | common, plain, half | x, y"
+    }
+   ]
+  },
+  {
+   "id": "vars_def_use",
+   "files": {
+    "names.txt": "Ada\nBo\nCy\nDee\nEve"
+   },
+   "template": "${hero=__names__}A portrait of ${hero}, holding a sign that reads \"${hero}\".",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "A portrait of Bo, holding a sign that reads \"Bo\"."
+    },
+    {
+     "seed": 1,
+     "text": "A portrait of Dee, holding a sign that reads \"Dee\"."
+    },
+    {
+     "seed": 2,
+     "text": "A portrait of Dee, holding a sign that reads \"Dee\"."
+    },
+    {
+     "seed": 3,
+     "text": "A portrait of Ada, holding a sign that reads \"Ada\"."
+    },
+    {
+     "seed": 4,
+     "text": "A portrait of Ada, holding a sign that reads \"Ada\"."
+    },
+    {
+     "seed": 5,
+     "text": "A portrait of Eve, holding a sign that reads \"Eve\"."
+    },
+    {
+     "seed": 6,
+     "text": "A portrait of Dee, holding a sign that reads \"Dee\"."
+    },
+    {
+     "seed": 7,
+     "text": "A portrait of Eve, holding a sign that reads \"Eve\"."
+    },
+    {
+     "seed": 8,
+     "text": "A portrait of Dee, holding a sign that reads \"Dee\"."
+    },
+    {
+     "seed": 9,
+     "text": "A portrait of Dee, holding a sign that reads \"Dee\"."
+    },
+    {
+     "seed": 10,
+     "text": "A portrait of Eve, holding a sign that reads \"Eve\"."
+    },
+    {
+     "seed": 11,
+     "text": "A portrait of Eve, holding a sign that reads \"Eve\"."
+    },
+    {
+     "seed": 42,
+     "text": "A portrait of Cy, holding a sign that reads \"Cy\"."
+    },
+    {
+     "seed": 99,
+     "text": "A portrait of Cy, holding a sign that reads \"Cy\"."
+    },
+    {
+     "seed": 123,
+     "text": "A portrait of Eve, holding a sign that reads \"Eve\"."
+    },
+    {
+     "seed": 777,
+     "text": "A portrait of Cy, holding a sign that reads \"Cy\"."
+    },
+    {
+     "seed": 1000,
+     "text": "A portrait of Eve, holding a sign that reads \"Eve\"."
+    },
+    {
+     "seed": 31337,
+     "text": "A portrait of Ada, holding a sign that reads \"Ada\"."
+    },
+    {
+     "seed": 65535,
+     "text": "A portrait of Cy, holding a sign that reads \"Cy\"."
+    },
+    {
+     "seed": 65536,
+     "text": "A portrait of Ada, holding a sign that reads \"Ada\"."
+    },
+    {
+     "seed": 2147483647,
+     "text": "A portrait of Dee, holding a sign that reads \"Dee\"."
+    },
+    {
+     "seed": 2147483648,
+     "text": "A portrait of Ada, holding a sign that reads \"Ada\"."
+    },
+    {
+     "seed": 4294967294,
+     "text": "A portrait of Bo, holding a sign that reads \"Bo\"."
+    },
+    {
+     "seed": 4294967295,
+     "text": "A portrait of Dee, holding a sign that reads \"Dee\"."
+    }
+   ]
+  },
+  {
+   "id": "vars_use_before_def",
+   "files": {
+    "names.txt": "Ada\nBo\nCy\nDee\nEve"
+   },
+   "template": "${h} then ${h=__names__ the {brave|bold}} and ${h} / ${ h } / ${H}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "Ada the bold then and Ada the bold / Ada the bold / Ada the bold"
+    },
+    {
+     "seed": 1,
+     "text": "Dee the bold then and Dee the bold / Dee the bold / Dee the bold"
+    },
+    {
+     "seed": 2,
+     "text": "Dee the bold then and Dee the bold / Dee the bold / Dee the bold"
+    },
+    {
+     "seed": 3,
+     "text": "Ada the bold then and Ada the bold / Ada the bold / Ada the bold"
+    },
+    {
+     "seed": 4,
+     "text": "Eve the bold then and Eve the bold / Eve the bold / Eve the bold"
+    },
+    {
+     "seed": 5,
+     "text": "Cy the brave then and Cy the brave / Cy the brave / Cy the brave"
+    },
+    {
+     "seed": 6,
+     "text": "Ada the bold then and Ada the bold / Ada the bold / Ada the bold"
+    },
+    {
+     "seed": 7,
+     "text": "Dee the bold then and Dee the bold / Dee the bold / Dee the bold"
+    },
+    {
+     "seed": 8,
+     "text": "Ada the brave then and Ada the brave / Ada the brave / Ada the brave"
+    },
+    {
+     "seed": 9,
+     "text": "Cy the brave then and Cy the brave / Cy the brave / Cy the brave"
+    },
+    {
+     "seed": 10,
+     "text": "Cy the brave then and Cy the brave / Cy the brave / Cy the brave"
+    },
+    {
+     "seed": 11,
+     "text": "Bo the brave then and Bo the brave / Bo the brave / Bo the brave"
+    },
+    {
+     "seed": 42,
+     "text": "Bo the bold then and Bo the bold / Bo the bold / Bo the bold"
+    },
+    {
+     "seed": 99,
+     "text": "Dee the bold then and Dee the bold / Dee the bold / Dee the bold"
+    },
+    {
+     "seed": 123,
+     "text": "Ada the bold then and Ada the bold / Ada the bold / Ada the bold"
+    },
+    {
+     "seed": 777,
+     "text": "Bo the brave then and Bo the brave / Bo the brave / Bo the brave"
+    },
+    {
+     "seed": 1000,
+     "text": "Ada the bold then and Ada the bold / Ada the bold / Ada the bold"
+    },
+    {
+     "seed": 31337,
+     "text": "Bo the brave then and Bo the brave / Bo the brave / Bo the brave"
+    },
+    {
+     "seed": 65535,
+     "text": "Cy the bold then and Cy the bold / Cy the bold / Cy the bold"
+    },
+    {
+     "seed": 65536,
+     "text": "Cy the brave then and Cy the brave / Cy the brave / Cy the brave"
+    },
+    {
+     "seed": 2147483647,
+     "text": "Dee the bold then and Dee the bold / Dee the bold / Dee the bold"
+    },
+    {
+     "seed": 2147483648,
+     "text": "Dee the bold then and Dee the bold / Dee the bold / Dee the bold"
+    },
+    {
+     "seed": 4294967294,
+     "text": "Ada the bold then and Ada the bold / Ada the bold / Ada the bold"
+    },
+    {
+     "seed": 4294967295,
+     "text": "Eve the bold then and Eve the bold / Eve the bold / Eve the bold"
+    }
+   ]
+  },
+  {
+   "id": "vars_bind",
+   "files": {
+    "names.txt": "Ada\nBo\nCy\nDee\nEve",
+    "colors.txt": "red\ngreen\nblue"
+   },
+   "template": "__names$n__ meets __names$n__ and ${n}; __names__; __colors$C__ ${c}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "Bo meets Bo and Bo; Cy; red red"
+    },
+    {
+     "seed": 1,
+     "text": "Bo meets Bo and Bo; Eve; green green"
+    },
+    {
+     "seed": 2,
+     "text": "Eve meets Eve and Eve; Cy; blue blue"
+    },
+    {
+     "seed": 3,
+     "text": "Ada meets Ada and Ada; Ada; red red"
+    },
+    {
+     "seed": 4,
+     "text": "Bo meets Bo and Bo; Cy; red red"
+    },
+    {
+     "seed": 5,
+     "text": "Eve meets Eve and Eve; Dee; blue blue"
+    },
+    {
+     "seed": 6,
+     "text": "Bo meets Bo and Bo; Cy; green green"
+    },
+    {
+     "seed": 7,
+     "text": "Dee meets Dee and Dee; Dee; blue blue"
+    },
+    {
+     "seed": 8,
+     "text": "Ada meets Ada and Ada; Cy; green green"
+    },
+    {
+     "seed": 9,
+     "text": "Dee meets Dee and Dee; Ada; blue blue"
+    },
+    {
+     "seed": 10,
+     "text": "Eve meets Eve and Eve; Dee; blue blue"
+    },
+    {
+     "seed": 11,
+     "text": "Cy meets Cy and Cy; Bo; green green"
+    },
+    {
+     "seed": 42,
+     "text": "Ada meets Ada and Ada; Dee; blue blue"
+    },
+    {
+     "seed": 99,
+     "text": "Eve meets Eve and Eve; Ada; blue blue"
+    },
+    {
+     "seed": 123,
+     "text": "Eve meets Eve and Eve; Cy; green green"
+    },
+    {
+     "seed": 777,
+     "text": "Cy meets Cy and Cy; Dee; red red"
+    },
+    {
+     "seed": 1000,
+     "text": "Eve meets Eve and Eve; Bo; red red"
+    },
+    {
+     "seed": 31337,
+     "text": "Eve meets Eve and Eve; Ada; red red"
+    },
+    {
+     "seed": 65535,
+     "text": "Eve meets Eve and Eve; Eve; blue blue"
+    },
+    {
+     "seed": 65536,
+     "text": "Cy meets Cy and Cy; Cy; green green"
+    },
+    {
+     "seed": 2147483647,
+     "text": "Cy meets Cy and Cy; Cy; green green"
+    },
+    {
+     "seed": 2147483648,
+     "text": "Eve meets Eve and Eve; Eve; blue blue"
+    },
+    {
+     "seed": 4294967294,
+     "text": "Eve meets Eve and Eve; Cy; red red"
+    },
+    {
+     "seed": 4294967295,
+     "text": "Bo meets Bo and Bo; Dee; blue blue"
+    }
+   ]
+  },
+  {
+   "id": "vars_bind_missing",
+   "files": {},
+   "template": "__ghost$g__ and ${g}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 1,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 2,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 3,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 4,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 5,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 6,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 7,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 8,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 9,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 10,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 11,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 42,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 99,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 123,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 777,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 1000,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 31337,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 65535,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 65536,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[Missing: __ghost__] and [Missing: __ghost__]"
+    }
+   ]
+  },
+  {
+   "id": "vars_in_files",
+   "files": {
+    "names.txt": "Ada\nBo\nCy",
+    "scene.txt": "${who} in a park\n${who} at home\n${place=__places__}${who} goes to ${place}",
+    "places.txt": "Rome\nOslo\nLima"
+   },
+   "template": "${who=__names__}__scene__, then ${place}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "Cy goes to Rome, then Rome"
+    },
+    {
+     "seed": 1,
+     "text": "Cy at home, then [Undefined: $place]"
+    },
+    {
+     "seed": 2,
+     "text": "Ada in a park, then [Undefined: $place]"
+    },
+    {
+     "seed": 3,
+     "text": "Cy in a park, then [Undefined: $place]"
+    },
+    {
+     "seed": 4,
+     "text": "Cy goes to Oslo, then Oslo"
+    },
+    {
+     "seed": 5,
+     "text": "Cy goes to Rome, then Rome"
+    },
+    {
+     "seed": 6,
+     "text": "Bo goes to Rome, then Rome"
+    },
+    {
+     "seed": 7,
+     "text": "Cy in a park, then [Undefined: $place]"
+    },
+    {
+     "seed": 8,
+     "text": "Ada in a park, then [Undefined: $place]"
+    },
+    {
+     "seed": 9,
+     "text": "Bo in a park, then [Undefined: $place]"
+    },
+    {
+     "seed": 10,
+     "text": "Cy at home, then [Undefined: $place]"
+    },
+    {
+     "seed": 11,
+     "text": "Ada at home, then [Undefined: $place]"
+    },
+    {
+     "seed": 42,
+     "text": "Ada goes to Oslo, then Oslo"
+    },
+    {
+     "seed": 99,
+     "text": "Cy in a park, then [Undefined: $place]"
+    },
+    {
+     "seed": 123,
+     "text": "Cy goes to Oslo, then Oslo"
+    },
+    {
+     "seed": 777,
+     "text": "Ada at home, then [Undefined: $place]"
+    },
+    {
+     "seed": 1000,
+     "text": "Cy at home, then [Undefined: $place]"
+    },
+    {
+     "seed": 31337,
+     "text": "Ada at home, then [Undefined: $place]"
+    },
+    {
+     "seed": 65535,
+     "text": "Ada at home, then [Undefined: $place]"
+    },
+    {
+     "seed": 65536,
+     "text": "Ada at home, then [Undefined: $place]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "Bo in a park, then [Undefined: $place]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "Ada goes to Lima, then Lima"
+    },
+    {
+     "seed": 4294967294,
+     "text": "Ada goes to Rome, then Rome"
+    },
+    {
+     "seed": 4294967295,
+     "text": "Ada in a park, then [Undefined: $place]"
+    }
+   ]
+  },
+  {
+   "id": "vars_bind_in_files",
+   "files": {
+    "names.txt": "Ada\nBo\nCy",
+    "a.txt": "__names$p__ waves",
+    "b.txt": "__names$p__ smiles"
+   },
+   "template": "__a__; __b__; ${p}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "Cy waves; Cy smiles; Cy"
+    },
+    {
+     "seed": 1,
+     "text": "Cy waves; Cy smiles; Cy"
+    },
+    {
+     "seed": 2,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 3,
+     "text": "Cy waves; Cy smiles; Cy"
+    },
+    {
+     "seed": 4,
+     "text": "Ada waves; Ada smiles; Ada"
+    },
+    {
+     "seed": 5,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 6,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 7,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 8,
+     "text": "Ada waves; Ada smiles; Ada"
+    },
+    {
+     "seed": 9,
+     "text": "Ada waves; Ada smiles; Ada"
+    },
+    {
+     "seed": 10,
+     "text": "Ada waves; Ada smiles; Ada"
+    },
+    {
+     "seed": 11,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 42,
+     "text": "Ada waves; Ada smiles; Ada"
+    },
+    {
+     "seed": 99,
+     "text": "Ada waves; Ada smiles; Ada"
+    },
+    {
+     "seed": 123,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 777,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 1000,
+     "text": "Cy waves; Cy smiles; Cy"
+    },
+    {
+     "seed": 31337,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 65535,
+     "text": "Cy waves; Cy smiles; Cy"
+    },
+    {
+     "seed": 65536,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 2147483647,
+     "text": "Ada waves; Ada smiles; Ada"
+    },
+    {
+     "seed": 2147483648,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 4294967294,
+     "text": "Bo waves; Bo smiles; Bo"
+    },
+    {
+     "seed": 4294967295,
+     "text": "Ada waves; Ada smiles; Ada"
+    }
+   ]
+  },
+  {
+   "id": "vars_undefined",
+   "files": {},
+   "template": "${nobody} here ${x=1} ${x}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 1,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 2,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 3,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 4,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 5,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 6,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 7,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 8,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 9,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 10,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 11,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 42,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 99,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 123,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 777,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 1000,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 31337,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 65535,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 65536,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[Undefined: $nobody] here 1"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[Undefined: $nobody] here 1"
+    }
+   ]
+  },
+  {
+   "id": "vars_circular",
+   "files": {},
+   "template": "${a=x ${b}}${b=y ${a}}${a} | ${s=me ${s}}${s}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 1,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 2,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 3,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 4,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 5,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 6,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 7,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 8,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 9,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 10,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 11,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 42,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 99,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 123,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 777,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 1000,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 31337,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 65535,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 65536,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "x y [Circular: $a] | me [Circular: $s]"
+    }
+   ]
+  },
+  {
+   "id": "vars_redefined",
+   "files": {
+    "colors.txt": "red\ngreen\nblue"
+   },
+   "template": "${c=__colors__}${c=fixed}${c} __colors$c__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "red red"
+    },
+    {
+     "seed": 1,
+     "text": "green green"
+    },
+    {
+     "seed": 2,
+     "text": "blue blue"
+    },
+    {
+     "seed": 3,
+     "text": "red red"
+    },
+    {
+     "seed": 4,
+     "text": "red red"
+    },
+    {
+     "seed": 5,
+     "text": "blue blue"
+    },
+    {
+     "seed": 6,
+     "text": "green green"
+    },
+    {
+     "seed": 7,
+     "text": "blue blue"
+    },
+    {
+     "seed": 8,
+     "text": "green green"
+    },
+    {
+     "seed": 9,
+     "text": "blue blue"
+    },
+    {
+     "seed": 10,
+     "text": "blue blue"
+    },
+    {
+     "seed": 11,
+     "text": "green green"
+    },
+    {
+     "seed": 42,
+     "text": "blue blue"
+    },
+    {
+     "seed": 99,
+     "text": "blue blue"
+    },
+    {
+     "seed": 123,
+     "text": "green green"
+    },
+    {
+     "seed": 777,
+     "text": "red red"
+    },
+    {
+     "seed": 1000,
+     "text": "red red"
+    },
+    {
+     "seed": 31337,
+     "text": "red red"
+    },
+    {
+     "seed": 65535,
+     "text": "blue blue"
+    },
+    {
+     "seed": 65536,
+     "text": "green green"
+    },
+    {
+     "seed": 2147483647,
+     "text": "green green"
+    },
+    {
+     "seed": 2147483648,
+     "text": "blue blue"
+    },
+    {
+     "seed": 4294967294,
+     "text": "red red"
+    },
+    {
+     "seed": 4294967295,
+     "text": "blue blue"
+    }
+   ]
+  },
+  {
+   "id": "vars_in_choice",
+   "files": {
+    "colors.txt": "red\ngreen\nblue"
+   },
+   "template": "{${c=__colors__}warm ${c}|cool ${c}} {${d=__colors__}|none} ${d}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "warm red none blue"
+    },
+    {
+     "seed": 1,
+     "text": "warm green red"
+    },
+    {
+     "seed": 2,
+     "text": "warm blue none blue"
+    },
+    {
+     "seed": 3,
+     "text": "cool red red"
+    },
+    {
+     "seed": 4,
+     "text": "warm red blue"
+    },
+    {
+     "seed": 5,
+     "text": "warm blue green"
+    },
+    {
+     "seed": 6,
+     "text": "warm green green"
+    },
+    {
+     "seed": 7,
+     "text": "warm blue green"
+    },
+    {
+     "seed": 8,
+     "text": "warm green green"
+    },
+    {
+     "seed": 9,
+     "text": "cool blue none green"
+    },
+    {
+     "seed": 10,
+     "text": "warm blue none red"
+    },
+    {
+     "seed": 11,
+     "text": "cool green none green"
+    },
+    {
+     "seed": 42,
+     "text": "cool blue none blue"
+    },
+    {
+     "seed": 99,
+     "text": "warm blue red"
+    },
+    {
+     "seed": 123,
+     "text": "warm green red"
+    },
+    {
+     "seed": 777,
+     "text": "warm red none green"
+    },
+    {
+     "seed": 1000,
+     "text": "cool red red"
+    },
+    {
+     "seed": 31337,
+     "text": "cool red none red"
+    },
+    {
+     "seed": 65535,
+     "text": "cool blue none green"
+    },
+    {
+     "seed": 65536,
+     "text": "warm green green"
+    },
+    {
+     "seed": 2147483647,
+     "text": "cool green none red"
+    },
+    {
+     "seed": 2147483648,
+     "text": "cool blue red"
+    },
+    {
+     "seed": 4294967294,
+     "text": "warm red red"
+    },
+    {
+     "seed": 4294967295,
+     "text": "cool blue none blue"
+    }
+   ]
+  },
+  {
+   "id": "vars_off",
+   "files": {
+    "colors.txt": "red\ngreen"
+   },
+   "template": "$$5 ${x=a} ${x} __colors$v__ __colors__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": false,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 1,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 2,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 3,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 4,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 5,
+     "text": "$$5 ${x=a} ${x} __colors$v__ green"
+    },
+    {
+     "seed": 6,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 7,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 8,
+     "text": "$$5 ${x=a} ${x} __colors$v__ green"
+    },
+    {
+     "seed": 9,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 10,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 11,
+     "text": "$$5 ${x=a} ${x} __colors$v__ green"
+    },
+    {
+     "seed": 42,
+     "text": "$$5 ${x=a} ${x} __colors$v__ green"
+    },
+    {
+     "seed": 99,
+     "text": "$$5 ${x=a} ${x} __colors$v__ green"
+    },
+    {
+     "seed": 123,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 777,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 1000,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 31337,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 65535,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 65536,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 2147483647,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 2147483648,
+     "text": "$$5 ${x=a} ${x} __colors$v__ red"
+    },
+    {
+     "seed": 4294967294,
+     "text": "$$5 ${x=a} ${x} __colors$v__ green"
+    },
+    {
+     "seed": 4294967295,
+     "text": "$$5 ${x=a} ${x} __colors$v__ green"
+    }
+   ]
+  },
+  {
+   "id": "dollar_literal",
+   "files": {},
+   "template": "costs $$5, $$$$, $ alone, ${not valid}, ${1x}, ${}, $$",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 1,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 2,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 3,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 4,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 5,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 6,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 7,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 8,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 9,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 10,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 11,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 42,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 99,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 123,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 777,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 1000,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 31337,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 65535,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 65536,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 2147483647,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 2147483648,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 4294967294,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    },
+    {
+     "seed": 4294967295,
+     "text": "costs $5, $$, $ alone, ${not valid}, ${1x}, ${}, $"
+    }
+   ]
+  },
+  {
+   "id": "def_own_line",
+   "files": {
+    "names.txt": "Ada\nBo"
+   },
+   "template": "${h=__names__}\nline one ${h}\r\n${k=x}\r\nline two ${k}\n  ${m=y}\nend ${m}",
+   "opts": {
+    "onePara": false,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 1,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 2,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 3,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 4,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 5,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 6,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 7,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 8,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 9,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 10,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 11,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 42,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 99,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 123,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 777,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 1000,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 31337,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 65535,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 65536,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 2147483647,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 2147483648,
+     "text": "line one Bo\nline two x\n\nend y"
+    },
+    {
+     "seed": 4294967294,
+     "text": "line one Ada\nline two x\n\nend y"
+    },
+    {
+     "seed": 4294967295,
+     "text": "line one Bo\nline two x\n\nend y"
+    }
+   ]
+  },
+  {
+   "id": "def_multiline_body",
+   "files": {},
+   "template": "${v=line a\nline b}${v}",
+   "opts": {
+    "onePara": false,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 1,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 2,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 3,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 4,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 5,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 6,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 7,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 8,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 9,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 10,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 11,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 42,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 99,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 123,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 777,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 1000,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 31337,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 65535,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 65536,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 2147483647,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 2147483648,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 4294967294,
+     "text": "line a\nline b"
+    },
+    {
+     "seed": 4294967295,
+     "text": "line a\nline b"
+    }
+   ]
+  },
+  {
+   "id": "comments_on",
+   "files": {
+    "c.txt": "# hash\nreal\n  # indented hash\nalso real # not a comment"
+   },
+   "template": "__c__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 1,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 2,
+     "text": "real"
+    },
+    {
+     "seed": 3,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 4,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 5,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 6,
+     "text": "real"
+    },
+    {
+     "seed": 7,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 8,
+     "text": "real"
+    },
+    {
+     "seed": 9,
+     "text": "real"
+    },
+    {
+     "seed": 10,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 11,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 42,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 99,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 123,
+     "text": "real"
+    },
+    {
+     "seed": 777,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 1000,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 31337,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 65535,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 65536,
+     "text": "real"
+    },
+    {
+     "seed": 2147483647,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 2147483648,
+     "text": "also real # not a comment"
+    },
+    {
+     "seed": 4294967294,
+     "text": "real"
+    },
+    {
+     "seed": 4294967295,
+     "text": "real"
+    }
+   ]
+  },
+  {
+   "id": "comments_off",
+   "files": {
+    "c.txt": "# hash\nreal\n  # indented hash"
+   },
+   "template": "__c__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": false,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "real"
+    },
+    {
+     "seed": 1,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 2,
+     "text": "real"
+    },
+    {
+     "seed": 3,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 4,
+     "text": "real"
+    },
+    {
+     "seed": 5,
+     "text": "real"
+    },
+    {
+     "seed": 6,
+     "text": "# hash"
+    },
+    {
+     "seed": 7,
+     "text": "real"
+    },
+    {
+     "seed": 8,
+     "text": "# hash"
+    },
+    {
+     "seed": 9,
+     "text": "real"
+    },
+    {
+     "seed": 10,
+     "text": "real"
+    },
+    {
+     "seed": 11,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 42,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 99,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 123,
+     "text": "# hash"
+    },
+    {
+     "seed": 777,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 1000,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 31337,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 65535,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 65536,
+     "text": "real"
+    },
+    {
+     "seed": 2147483647,
+     "text": "real"
+    },
+    {
+     "seed": 2147483648,
+     "text": "# indented hash"
+    },
+    {
+     "seed": 4294967294,
+     "text": "# hash"
+    },
+    {
+     "seed": 4294967295,
+     "text": "# hash"
+    }
+   ]
+  },
+  {
+   "id": "one_para_on",
+   "files": {
+    "colors.txt": "red\ngreen"
+   },
+   "template": "  a\n\n  b \t  c\r\n__colors__\rend x  ",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 1,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 2,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 3,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 4,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 5,
+     "text": "a b c green end x"
+    },
+    {
+     "seed": 6,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 7,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 8,
+     "text": "a b c green end x"
+    },
+    {
+     "seed": 9,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 10,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 11,
+     "text": "a b c green end x"
+    },
+    {
+     "seed": 42,
+     "text": "a b c green end x"
+    },
+    {
+     "seed": 99,
+     "text": "a b c green end x"
+    },
+    {
+     "seed": 123,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 777,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 1000,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 31337,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 65535,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 65536,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a b c red end x"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a b c green end x"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a b c green end x"
+    }
+   ]
+  },
+  {
+   "id": "one_para_off",
+   "files": {
+    "colors.txt": "red\ngreen"
+   },
+   "template": "  a\n\n  b \t  c\r\n__colors__\rend \n　x　  ",
+   "opts": {
+    "onePara": false,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 1,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 2,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 3,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 4,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 5,
+     "text": "a\n\nb c\ngreen\nend\nx"
+    },
+    {
+     "seed": 6,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 7,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 8,
+     "text": "a\n\nb c\ngreen\nend\nx"
+    },
+    {
+     "seed": 9,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 10,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 11,
+     "text": "a\n\nb c\ngreen\nend\nx"
+    },
+    {
+     "seed": 42,
+     "text": "a\n\nb c\ngreen\nend\nx"
+    },
+    {
+     "seed": 99,
+     "text": "a\n\nb c\ngreen\nend\nx"
+    },
+    {
+     "seed": 123,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 777,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 1000,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 31337,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 65535,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 65536,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a\n\nb c\nred\nend\nx"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a\n\nb c\ngreen\nend\nx"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a\n\nb c\ngreen\nend\nx"
+    }
+   ]
+  },
+  {
+   "id": "tidy_on",
+   "files": {
+    "colors.txt": "red\n\ngreen\n , blue ,"
+   },
+   "template": " , start , __colors__ ,, ; word ,word;word . end ! ok ? ;",
+   "opts": {
+    "onePara": true,
+    "tidy": true,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 1,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 2,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 3,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 4,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 5,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 6,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 7,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 8,
+     "text": "start, blue, word, word; word. end! ok?"
+    },
+    {
+     "seed": 9,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 10,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 11,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 42,
+     "text": "start, blue, word, word; word. end! ok?"
+    },
+    {
+     "seed": 99,
+     "text": "start, blue, word, word; word. end! ok?"
+    },
+    {
+     "seed": 123,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 777,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 1000,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 31337,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 65535,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 65536,
+     "text": "start, red, word, word; word. end! ok?"
+    },
+    {
+     "seed": 2147483647,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 2147483648,
+     "text": "start, green, word, word; word. end! ok?"
+    },
+    {
+     "seed": 4294967294,
+     "text": "start, blue, word, word; word. end! ok?"
+    },
+    {
+     "seed": 4294967295,
+     "text": "start, green, word, word; word. end! ok?"
+    }
+   ]
+  },
+  {
+   "id": "tidy_on_one_para_off",
+   "files": {},
+   "template": "a ,b\n, c ;\n , d, e ,",
+   "opts": {
+    "onePara": false,
+    "tidy": true,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 1,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 2,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 3,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 4,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 5,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 6,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 7,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 8,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 9,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 10,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 11,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 42,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 99,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 123,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 777,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 1000,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 31337,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 65535,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 65536,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 2147483647,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 2147483648,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 4294967294,
+     "text": "a, b, c; d, e"
+    },
+    {
+     "seed": 4294967295,
+     "text": "a, b, c; d, e"
+    }
+   ]
+  },
+  {
+   "id": "tidy_off",
+   "files": {},
+   "template": " , start ,, ; end ,",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 1,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 2,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 3,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 4,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 5,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 6,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 7,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 8,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 9,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 10,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 11,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 42,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 99,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 123,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 777,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 1000,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 31337,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 65535,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 65536,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 2147483647,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 2147483648,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 4294967294,
+     "text": ", start ,, ; end ,"
+    },
+    {
+     "seed": 4294967295,
+     "text": ", start ,, ; end ,"
+    }
+   ]
+  },
+  {
+   "id": "crlf_file",
+   "files": {
+    "crlf.txt": "one\r\ntwo\r\nthree\r\n\r\nfour"
+   },
+   "template": "__crlf__-__crlf__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "four-three"
+    },
+    {
+     "seed": 1,
+     "text": "four-two"
+    },
+    {
+     "seed": 2,
+     "text": "one-three"
+    },
+    {
+     "seed": 3,
+     "text": "two-two"
+    },
+    {
+     "seed": 4,
+     "text": "three-three"
+    },
+    {
+     "seed": 5,
+     "text": "one-three"
+    },
+    {
+     "seed": 6,
+     "text": "two-three"
+    },
+    {
+     "seed": 7,
+     "text": "four-two"
+    },
+    {
+     "seed": 8,
+     "text": "three-three"
+    },
+    {
+     "seed": 9,
+     "text": "four-two"
+    },
+    {
+     "seed": 10,
+     "text": "one-one"
+    },
+    {
+     "seed": 11,
+     "text": "four-two"
+    },
+    {
+     "seed": 42,
+     "text": "four-four"
+    },
+    {
+     "seed": 99,
+     "text": "two-one"
+    },
+    {
+     "seed": 123,
+     "text": "one-three"
+    },
+    {
+     "seed": 777,
+     "text": "one-three"
+    },
+    {
+     "seed": 1000,
+     "text": "one-three"
+    },
+    {
+     "seed": 31337,
+     "text": "four-four"
+    },
+    {
+     "seed": 65535,
+     "text": "four-one"
+    },
+    {
+     "seed": 65536,
+     "text": "two-one"
+    },
+    {
+     "seed": 2147483647,
+     "text": "one-two"
+    },
+    {
+     "seed": 2147483648,
+     "text": "one-three"
+    },
+    {
+     "seed": 4294967294,
+     "text": "one-three"
+    },
+    {
+     "seed": 4294967295,
+     "text": "two-two"
+    }
+   ]
+  },
+  {
+   "id": "bom_file",
+   "files": {
+    "bom.txt": "﻿bom first\nsecond\n﻿third"
+   },
+   "template": "__bom__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "bom first"
+    },
+    {
+     "seed": 1,
+     "text": "bom first"
+    },
+    {
+     "seed": 2,
+     "text": "third"
+    },
+    {
+     "seed": 3,
+     "text": "bom first"
+    },
+    {
+     "seed": 4,
+     "text": "third"
+    },
+    {
+     "seed": 5,
+     "text": "bom first"
+    },
+    {
+     "seed": 6,
+     "text": "bom first"
+    },
+    {
+     "seed": 7,
+     "text": "bom first"
+    },
+    {
+     "seed": 8,
+     "text": "second"
+    },
+    {
+     "seed": 9,
+     "text": "bom first"
+    },
+    {
+     "seed": 10,
+     "text": "second"
+    },
+    {
+     "seed": 11,
+     "text": "second"
+    },
+    {
+     "seed": 42,
+     "text": "third"
+    },
+    {
+     "seed": 99,
+     "text": "second"
+    },
+    {
+     "seed": 123,
+     "text": "bom first"
+    },
+    {
+     "seed": 777,
+     "text": "bom first"
+    },
+    {
+     "seed": 1000,
+     "text": "third"
+    },
+    {
+     "seed": 31337,
+     "text": "third"
+    },
+    {
+     "seed": 65535,
+     "text": "bom first"
+    },
+    {
+     "seed": 65536,
+     "text": "third"
+    },
+    {
+     "seed": 2147483647,
+     "text": "second"
+    },
+    {
+     "seed": 2147483648,
+     "text": "bom first"
+    },
+    {
+     "seed": 4294967294,
+     "text": "third"
+    },
+    {
+     "seed": 4294967295,
+     "text": "second"
+    }
+   ]
+  },
+  {
+   "id": "bom_comment_first_line",
+   "files": {
+    "bc.txt": "﻿# comment\nonly"
+   },
+   "template": "__bc__",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "only"
+    },
+    {
+     "seed": 1,
+     "text": "only"
+    },
+    {
+     "seed": 2,
+     "text": "only"
+    },
+    {
+     "seed": 3,
+     "text": "only"
+    },
+    {
+     "seed": 4,
+     "text": "only"
+    },
+    {
+     "seed": 5,
+     "text": "only"
+    },
+    {
+     "seed": 6,
+     "text": "only"
+    },
+    {
+     "seed": 7,
+     "text": "only"
+    },
+    {
+     "seed": 8,
+     "text": "only"
+    },
+    {
+     "seed": 9,
+     "text": "only"
+    },
+    {
+     "seed": 10,
+     "text": "only"
+    },
+    {
+     "seed": 11,
+     "text": "only"
+    },
+    {
+     "seed": 42,
+     "text": "only"
+    },
+    {
+     "seed": 99,
+     "text": "only"
+    },
+    {
+     "seed": 123,
+     "text": "only"
+    },
+    {
+     "seed": 777,
+     "text": "only"
+    },
+    {
+     "seed": 1000,
+     "text": "only"
+    },
+    {
+     "seed": 31337,
+     "text": "only"
+    },
+    {
+     "seed": 65535,
+     "text": "only"
+    },
+    {
+     "seed": 65536,
+     "text": "only"
+    },
+    {
+     "seed": 2147483647,
+     "text": "only"
+    },
+    {
+     "seed": 2147483648,
+     "text": "only"
+    },
+    {
+     "seed": 4294967294,
+     "text": "only"
+    },
+    {
+     "seed": 4294967295,
+     "text": "only"
+    }
+   ]
+  },
+  {
+   "id": "lone_cr",
+   "files": {
+    "cr.txt": "a\rb\nc\r\r\nd\r"
+   },
+   "template": "[__cr__]",
+   "opts": {
+    "onePara": false,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[d]"
+    },
+    {
+     "seed": 1,
+     "text": "[d]"
+    },
+    {
+     "seed": 2,
+     "text": "[d]"
+    },
+    {
+     "seed": 3,
+     "text": "[d]"
+    },
+    {
+     "seed": 4,
+     "text": "[a\nb]"
+    },
+    {
+     "seed": 5,
+     "text": "[c]"
+    },
+    {
+     "seed": 6,
+     "text": "[d]"
+    },
+    {
+     "seed": 7,
+     "text": "[d]"
+    },
+    {
+     "seed": 8,
+     "text": "[a\nb]"
+    },
+    {
+     "seed": 9,
+     "text": "[c]"
+    },
+    {
+     "seed": 10,
+     "text": "[d]"
+    },
+    {
+     "seed": 11,
+     "text": "[d]"
+    },
+    {
+     "seed": 42,
+     "text": "[d]"
+    },
+    {
+     "seed": 99,
+     "text": "[a\nb]"
+    },
+    {
+     "seed": 123,
+     "text": "[d]"
+    },
+    {
+     "seed": 777,
+     "text": "[d]"
+    },
+    {
+     "seed": 1000,
+     "text": "[a\nb]"
+    },
+    {
+     "seed": 31337,
+     "text": "[c]"
+    },
+    {
+     "seed": 65535,
+     "text": "[a\nb]"
+    },
+    {
+     "seed": 65536,
+     "text": "[d]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[c]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[c]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[c]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[d]"
+    }
+   ]
+  },
+  {
+   "id": "lone_cr_weights",
+   "files": {
+    "cr.txt": "3:: a\rb\n2:: c"
+   },
+   "template": "[__cr__]",
+   "opts": {
+    "onePara": false,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": true
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[c]"
+    },
+    {
+     "seed": 1,
+     "text": "[c]"
+    },
+    {
+     "seed": 2,
+     "text": "[c]"
+    },
+    {
+     "seed": 3,
+     "text": "[c]"
+    },
+    {
+     "seed": 4,
+     "text": "[3:: a\nb]"
+    },
+    {
+     "seed": 5,
+     "text": "[c]"
+    },
+    {
+     "seed": 6,
+     "text": "[c]"
+    },
+    {
+     "seed": 7,
+     "text": "[c]"
+    },
+    {
+     "seed": 8,
+     "text": "[3:: a\nb]"
+    },
+    {
+     "seed": 9,
+     "text": "[c]"
+    },
+    {
+     "seed": 10,
+     "text": "[c]"
+    },
+    {
+     "seed": 11,
+     "text": "[c]"
+    },
+    {
+     "seed": 42,
+     "text": "[c]"
+    },
+    {
+     "seed": 99,
+     "text": "[3:: a\nb]"
+    },
+    {
+     "seed": 123,
+     "text": "[c]"
+    },
+    {
+     "seed": 777,
+     "text": "[c]"
+    },
+    {
+     "seed": 1000,
+     "text": "[3:: a\nb]"
+    },
+    {
+     "seed": 31337,
+     "text": "[c]"
+    },
+    {
+     "seed": 65535,
+     "text": "[3:: a\nb]"
+    },
+    {
+     "seed": 65536,
+     "text": "[c]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[c]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[c]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[c]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[c]"
+    }
+   ]
+  },
+  {
+   "id": "unicode_space_trim",
+   "files": {
+    "sp.txt": "  padded  \n﻿x﻿\n　wide　\n \n​ zero width ​\n # nbsp comment"
+   },
+   "template": "[__sp__]",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": false,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 1,
+     "text": "[x]"
+    },
+    {
+     "seed": 2,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 3,
+     "text": "[padded]"
+    },
+    {
+     "seed": 4,
+     "text": "[x]"
+    },
+    {
+     "seed": 5,
+     "text": "[x]"
+    },
+    {
+     "seed": 6,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 7,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 8,
+     "text": "[x]"
+    },
+    {
+     "seed": 9,
+     "text": "[padded]"
+    },
+    {
+     "seed": 10,
+     "text": "[wide]"
+    },
+    {
+     "seed": 11,
+     "text": "[padded]"
+    },
+    {
+     "seed": 42,
+     "text": "[wide]"
+    },
+    {
+     "seed": 99,
+     "text": "[padded]"
+    },
+    {
+     "seed": 123,
+     "text": "[x]"
+    },
+    {
+     "seed": 777,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 1000,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 31337,
+     "text": "[padded]"
+    },
+    {
+     "seed": 65535,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 65536,
+     "text": "[wide]"
+    },
+    {
+     "seed": 2147483647,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 2147483648,
+     "text": "[​ zero width ​]"
+    },
+    {
+     "seed": 4294967294,
+     "text": "[x]"
+    },
+    {
+     "seed": 4294967295,
+     "text": "[wide]"
+    }
+   ]
+  },
+  {
+   "id": "non_ascii_text",
+   "files": {
+    "intl.txt": "café au lait\n日本語のテキスト\n😀 emoji face 👍🏽\nnaïve Ünïcödé\nΩμέγα"
+   },
+   "template": "— __intl__ — «__intl__» {😀|🎉}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "— naïve Ünïcödé — «😀 emoji face 👍🏽» 😀"
+    },
+    {
+     "seed": 1,
+     "text": "— 日本語のテキスト — «日本語のテキスト» 😀"
+    },
+    {
+     "seed": 2,
+     "text": "— Ωμέγα — «😀 emoji face 👍🏽» 😀"
+    },
+    {
+     "seed": 3,
+     "text": "— 日本語のテキスト — «😀 emoji face 👍🏽» 🎉"
+    },
+    {
+     "seed": 4,
+     "text": "— Ωμέγα — «😀 emoji face 👍🏽» 😀"
+    },
+    {
+     "seed": 5,
+     "text": "— café au lait — «café au lait» 😀"
+    },
+    {
+     "seed": 6,
+     "text": "— Ωμέγα — «café au lait» 😀"
+    },
+    {
+     "seed": 7,
+     "text": "— café au lait — «😀 emoji face 👍🏽» 😀"
+    },
+    {
+     "seed": 8,
+     "text": "— café au lait — «Ωμέγα» 😀"
+    },
+    {
+     "seed": 9,
+     "text": "— 😀 emoji face 👍🏽 — «日本語のテキスト» 🎉"
+    },
+    {
+     "seed": 10,
+     "text": "— 😀 emoji face 👍🏽 — «😀 emoji face 👍🏽» 😀"
+    },
+    {
+     "seed": 11,
+     "text": "— Ωμέγα — «日本語のテキスト» 🎉"
+    },
+    {
+     "seed": 42,
+     "text": "— 😀 emoji face 👍🏽 — «日本語のテキスト» 🎉"
+    },
+    {
+     "seed": 99,
+     "text": "— 😀 emoji face 👍🏽 — «Ωμέγα» 😀"
+    },
+    {
+     "seed": 123,
+     "text": "— 😀 emoji face 👍🏽 — «café au lait» 😀"
+    },
+    {
+     "seed": 777,
+     "text": "— café au lait — «naïve Ünïcödé» 😀"
+    },
+    {
+     "seed": 1000,
+     "text": "— naïve Ünïcödé — «naïve Ünïcödé» 🎉"
+    },
+    {
+     "seed": 31337,
+     "text": "— naïve Ünïcödé — «café au lait» 🎉"
+    },
+    {
+     "seed": 65535,
+     "text": "— 日本語のテキスト — «日本語のテキスト» 🎉"
+    },
+    {
+     "seed": 65536,
+     "text": "— Ωμέγα — «日本語のテキスト» 😀"
+    },
+    {
+     "seed": 2147483647,
+     "text": "— 日本語のテキスト — «日本語のテキスト» 🎉"
+    },
+    {
+     "seed": 2147483648,
+     "text": "— Ωμέγα — «naïve Ünïcödé» 🎉"
+    },
+    {
+     "seed": 4294967294,
+     "text": "— 日本語のテキスト — «Ωμέγα» 😀"
+    },
+    {
+     "seed": 4294967295,
+     "text": "— 😀 emoji face 👍🏽 — «日本語のテキスト» 🎉"
+    }
+   ]
+  },
+  {
+   "id": "multi_header_astral_window",
+   "files": {},
+   "template": "{2$$😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$$x|y|z}",
+   "opts": {
+    "onePara": true,
+    "tidy": false,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": false
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "y, z"
+    },
+    {
+     "seed": 1,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 2,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 3,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 4,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 5,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 6,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 7,
+     "text": "y, z"
+    },
+    {
+     "seed": 8,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 9,
+     "text": "y, z"
+    },
+    {
+     "seed": 10,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 11,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 42,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 99,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 123,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 777,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 1000,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 31337,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, z"
+    },
+    {
+     "seed": 65535,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 65536,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 2147483647,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 2147483648,
+     "text": "y, z"
+    },
+    {
+     "seed": 4294967294,
+     "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀ab$x, y"
+    },
+    {
+     "seed": 4294967295,
+     "text": "y, z"
+    }
+   ]
+  },
+  {
+   "id": "kitchen_sink",
+   "files": {
+    "names.txt": "Ada\nBo\nCy\nDee",
+    "colors.txt": "3:: red\ngreen\n0:: grey\n# comment\nblue",
+    "people/outfit.txt": "a __colors__ {coat|cape}\n{2$$ and $$hat|scarf|gloves}\n2:: ${hero}'s armour"
+   },
+   "template": "${hero=__names__}${hero} wears __outfit__, and __names$friend__ brings {2-3$$__colors__}. ${friend} pays $$3 for [{a|b}|c] ({(x|y)|z}).\n\nThe end.",
+   "opts": {
+    "onePara": true,
+    "tidy": true,
+    "inline": true,
+    "comments": true,
+    "subfolders": true,
+    "vars": true,
+    "weights": true
+   },
+   "results": [
+    {
+     "seed": 0,
+     "text": "Bo wears Bo's armour, and Ada brings green, blue. Ada pays $3 for [b|c] (z). The end."
+    },
+    {
+     "seed": 1,
+     "text": "Cy wears Cy's armour, and Ada brings red, green, blue. Ada pays $3 for [a|c] ((x|y)). The end."
+    },
+    {
+     "seed": 2,
+     "text": "Cy wears scarf and gloves, and Bo brings red, green. Bo pays $3 for [b|c] ((x|y)). The end."
+    },
+    {
+     "seed": 3,
+     "text": "Ada wears Ada's armour, and Ada brings red, blue. Ada pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 4,
+     "text": "Ada wears Ada's armour, and Cy brings red, green, blue. Cy pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 5,
+     "text": "Dee wears Dee's armour, and Dee brings red, green. Dee pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 6,
+     "text": "Cy wears Cy's armour, and Ada brings red, green. Ada pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 7,
+     "text": "Dee wears a green coat, and Dee brings red, blue. Dee pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 8,
+     "text": "Dee wears Dee's armour, and Bo brings red, green, blue. Bo pays $3 for [a|c] ((x|y)). The end."
+    },
+    {
+     "seed": 9,
+     "text": "Cy wears Cy's armour, and Cy brings green, blue. Cy pays $3 for [b|c] ((x|y)). The end."
+    },
+    {
+     "seed": 10,
+     "text": "Dee wears Dee's armour, and Dee brings red, green. Dee pays $3 for [b|c] (z). The end."
+    },
+    {
+     "seed": 11,
+     "text": "Dee wears a red coat, and Bo brings red, green, blue. Bo pays $3 for [b|c] ((x|y)). The end."
+    },
+    {
+     "seed": 42,
+     "text": "Bo wears Bo's armour, and Dee brings red, blue. Dee pays $3 for [b|c] ((x|y)). The end."
+    },
+    {
+     "seed": 99,
+     "text": "Bo wears Bo's armour, and Bo brings red, green, blue. Bo pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 123,
+     "text": "Dee wears scarf and gloves, and Bo brings red, green. Bo pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 777,
+     "text": "Bo wears a green cape, and Ada brings red, green, blue. Ada pays $3 for [b|c] ((x|y)). The end."
+    },
+    {
+     "seed": 1000,
+     "text": "Dee wears Dee's armour, and Cy brings red, blue. Cy pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 31337,
+     "text": "Ada wears Ada's armour, and Ada brings red, green, blue. Ada pays $3 for [b|c] (z). The end."
+    },
+    {
+     "seed": 65535,
+     "text": "Bo wears Bo's armour, and Cy brings red, green. Cy pays $3 for [b|c] ((x|y)). The end."
+    },
+    {
+     "seed": 65536,
+     "text": "Ada wears Ada's armour, and Cy brings red, green. Cy pays $3 for [a|c] ((x|y)). The end."
+    },
+    {
+     "seed": 2147483647,
+     "text": "Cy wears Cy's armour, and Cy brings red, green. Cy pays $3 for [b|c] ((x|y)). The end."
+    },
+    {
+     "seed": 2147483648,
+     "text": "Ada wears hat and gloves, and Dee brings red, green, blue. Dee pays $3 for [a|c] ((x|y)). The end."
+    },
+    {
+     "seed": 4294967294,
+     "text": "Ada wears Ada's armour, and Ada brings red, green. Ada pays $3 for [a|c] (z). The end."
+    },
+    {
+     "seed": 4294967295,
+     "text": "Cy wears Cy's armour, and Cy brings red, green, blue. Cy pays $3 for [b|c] (z). The end."
+    }
+   ]
+  }
+ ]
+}

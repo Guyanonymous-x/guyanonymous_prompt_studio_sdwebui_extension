@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.tmp
+# the user's own folder list and wildcards
+prompt_studio_folders.json
+wildcards/*
+!wildcards/.gitkeep

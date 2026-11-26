@@ -103,6 +103,11 @@
         });
     }
 
+    class AsEnqueueFailed extends Error {
+        constructor() { super("Agent Scheduler's Enqueue added no task."); }
+    }
+    let asBroken = false;      // set when Agent Scheduler's Enqueue adds no task; reset by reloading the page
+
     async function waitFor(check, ms, what) {
         const end = Date.now() + ms;
         for (;;) {
@@ -117,7 +122,8 @@
     async function queueState() {
         const studio = await getJSON("/prompt-studio/queue");
         let usable = false, why = "";
-        if (!studio.agent_scheduler) why = "Agent Scheduler is not installed or is switched off";
+        if (asBroken) why = "Agent Scheduler's Enqueue did not add a task on this install";
+        else if (!studio.agent_scheduler) why = "Agent Scheduler is not installed or is switched off";
         else if (!el("txt2img_enqueue")) why = "Agent Scheduler's Enqueue button is not on this page";
         else {
             try { await getJSON(AS + "/queue?limit=1"); usable = true; }
@@ -203,9 +209,12 @@
             await sleep(400);                       // let Gradio take the new values in
             const known = new Set(await asTaskIds());
             button.click();
-            const id = await waitFor(async () => (await asTaskIds()).find(x => !known.has(x)), 20000,
-                "Agent Scheduler did not report a new task. If its own Enqueue button does not work either, "
-                + "choose \"Studio queue\" under Settings > Prompt Studio.");
+            let id;
+            try {
+                id = await waitFor(async () => (await asTaskIds()).find(x => !known.has(x)), 8000, "no task");
+            } catch (e) {
+                throw new AsEnqueueFailed();
+            }
             const text = String(m.prompt || "").replace(/\s+/g, " ").trim().slice(0, 40);
             await postJSON(AS + "/task/" + encodeURIComponent(id), { name: "Studio: " + text }, "PUT");
             await postJSON("/prompt-studio/queue/record", Object.assign({ as_id: id }, item));
@@ -222,11 +231,19 @@
             const state = await queueState();
             const item = queueRecord(Object.assign({}, m, { mode: m.kind || m.mode }), tab);
             if (state.system === "agent-scheduler") {
-                await enqueueScheduler(Object.assign({}, m, { mode: item.kind }), tab, item);
-            } else {
-                await postJSON("/prompt-studio/queue/add", item);
+                try {
+                    await enqueueScheduler(Object.assign({}, m, { mode: item.kind }), tab, item);
+                    return state.system;
+                } catch (e) {
+                    if (!(e instanceof AsEnqueueFailed)) throw e;
+                    // Agent Scheduler's Enqueue is broken on some installs: use the Studio queue
+                    // for this item and every later one until the page is reloaded.
+                    asBroken = true;
+                    console.warn("[Prompt Studio] Agent Scheduler's Enqueue added no task; using the Studio queue.");
+                }
             }
-            return state.system;
+            await postJSON("/prompt-studio/queue/add", item);
+            return "studio";
         });
         enqueueChain = run.catch(() => {});
         return run;

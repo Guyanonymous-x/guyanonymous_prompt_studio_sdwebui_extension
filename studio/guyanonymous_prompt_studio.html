@@ -1239,6 +1239,7 @@ async function scanFolder(handle, request = false) {
     else if ((await handle.queryPermission({ mode: 'read' })) !== 'granted') { if (!(await handle.requestPermission({ mode: 'read' }) === 'granted')) { refreshStatus(); return; } }
     const out = []; await walkDir(handle, '', opts.subfolders, out);
     if (seq !== loadSeq) return;
+    hostRemember({ kind: 'local' });
     installIndex(out, 'folder'); S.sig = null; sigFrom(out).then(x => { S.sig = x; }).catch(() => {});
     $('btn-reconnect').classList.add('hidden');
     toast(`Found ${out.length} .txt file${out.length === 1 ? '' : 's'} in ${handle.name}`, 'success');
@@ -1252,6 +1253,7 @@ function scanFallback(files) {
     if (!opts.subfolders && parts.length > 1) continue;
     out.push({ path: parts.join('/') || f.name, src: f });
   }
+  hostRemember({ kind: 'local' });
   installIndex(out, 'fallback'); toast(`Loaded ${out.length} .txt files (this browser can’t remember the folder)`, 'success');
 }
 const DEMO = {
@@ -2966,7 +2968,8 @@ async function hostLoad(folder) {                    // one list request; each f
   } catch (e) { if (seq === loadSeq) toast(`Could not load ${label}: ${e.message}`, 'error'); }
   finally { end(); refreshStatus(); }
 }
-const hostOpts = () => ({ inline: !!opts.inline, weights: !!opts.weights, vars: !!opts.vars, comments: !!opts.comments, one_para: !!opts.onePara, tidy: !!opts.tidy });
+function hostRemember(choice) { if (HOST.on) lsSet('wps.hostSource', choice); }   // the source to come back to after a reload
+const hostOpts = () =>({ inline: !!opts.inline, weights: !!opts.weights, vars: !!opts.vars, comments: !!opts.comments, one_para: !!opts.onePara, tidy: !!opts.tidy });
 async function hostSend(mode, type = 'send') {
   if (!HOST.on) return;
   const target = $('host-target').value;
@@ -2998,7 +3001,7 @@ function hostMenuItems(item) {
 }
 $('host-folder').addEventListener('change', () => {
   const id = $('host-folder').value; if (!id) return;
-  HOST.folder = id; rpc('active', { folder: id }).catch(e => toast('Could not set the active WebUI folder: ' + e.message, 'error'));
+  HOST.folder = id; hostRemember({ kind: 'host', id }); rpc('active',{ folder: id }).catch(e => toast('Could not set the active WebUI folder: ' + e.message, 'error'));
   hostLoad(id);
 });
 $('host-target').addEventListener('change', () => lsSet('wps.hostTarget', $('host-target').value));
@@ -3146,9 +3149,11 @@ $('btn-queue-clear').onclick = () => { if (confirm('Remove every item from the S
   if (!HAS_FSA) { const c = $('compat'); c.textContent = 'This browser can’t remember folders or save straight into them. Wildcard folders still load and saves go to Downloads. Use Microsoft Edge or Google Chrome for the full feature set.'; c.classList.remove('hidden'); }
   for (const k of KINDS) { const h = await idbGet(k.id); if (h) S.handles[k.id] = h; }
   refreshStatus(); renderList(); highlight(); await extInit(draft);
-  const inHost = await hosted;                       // in the WebUI tab its active folder replaces the remembered local one
-  if (inHost && loadSeq === startSeq) await hostLoad(HOST.folder);
-  const w = !inHost && S.handles.wildcards;
+  const inHost = await hosted;                       // in the WebUI tab, come back to the source used last
+  const last = inHost ? lsGet('wps.hostSource', null) : null;
+  const local = !inHost || !!(last && last.kind === 'local' && S.handles.wildcards);
+  if (!local && loadSeq === startSeq) await hostLoad(last && last.kind === 'host' && HOST.folders.some(f => f.id === last.id) ? last.id : HOST.folder);
+  const w = local && (!inHost || loadSeq === startSeq) && S.handles.wildcards;
   if (w) {
     try {
       if ((await w.queryPermission({ mode: 'read' })) === 'granted') await scanFolder(w);

@@ -2065,7 +2065,7 @@ function bindOptions() {
   });
 }
 $('btn-scan').onclick = async () => { const d = await pickDir('wildcards'); if (d) await setFolder('wildcards', d); };
-$('btn-rescan').onclick = () => S.source === 'host' ? hostLoad(HOST.loaded) : S.handles.wildcards && scanFolder(S.handles.wildcards, true);
+$('btn-rescan').onclick = () => S.source === 'host' ? hostLoad(HOST.loaded, true) : S.handles.wildcards && scanFolder(S.handles.wildcards, true);
 $('btn-reconnect').onclick = () => S.handles.wildcards && scanFolder(S.handles.wildcards, true);
 $('fallback-dir').addEventListener('change', e => { scanFallback([...e.target.files]); e.target.value = ''; });
 $('btn-demo').onclick = loadDemo;
@@ -2957,7 +2957,7 @@ function hostSync() {                                // keeps the picker, note a
   $('host-note').textContent = S.source === 'host' || !HOST.folder ? '' : `Send template: the WebUI fills wildcards from its folder “${hostLabel(HOST.folder)}”, not from files loaded here.`;
   const ro = S.source === 'host', nw = $('btn-newwc'); nw.disabled = ro; nw.title = ro ? 'WebUI folders are read-only here' : '';
 }
-async function hostLoad(folder) {                    // one list request; each file is read only when it is used
+async function hostLoad(folder, fresh = false) {     // one list request; each file is read only when it is used
   if (!folder) return;
   const seq = ++loadSeq, label = hostLabel(folder), t0 = Date.now(), box = $('host-progress');
   let step = `Listing files in ${label}…`;
@@ -2966,7 +2966,7 @@ async function hostLoad(folder) {                    // one list request; each f
   const timer = setInterval(() => { if (seq === loadSeq) show(); else { end(); refreshStatus(); } }, 1000);
   HOST.loading = { seq, folder }; box.classList.remove('hidden'); show(); hostSync();
   try {
-    const r = await rpc('list', { folder }, 900000); if (seq !== loadSeq) return;
+    const r = await rpc('list', { folder, fresh }, 900000); if (seq !== loadSeq) return;
     const files = Array.isArray(r.files) ? r.files : [], out = [];
     for (let i = 0; i < files.length; i++) {
       const path = String(files[i]);
@@ -3002,7 +3002,7 @@ async function hostSend(mode, type = 'send') {
       msg.negative = (await affixes(msg.seed)).neg;
     }
     if (type === 'enqueue') msg.kind = mode;
-    await rpc(type, msg, type === 'send' ? 30000 : 90000);
+    await rpc(type, msg, 150000);          // the WebUI page does these one at a time
     const what = mode === 'template' ? 'Template' : 'Exact sample';
     toast(type === 'send' ? `${what} sent to ${target}.` : `${what} added to the queue.`, 'success');
     if (type === 'enqueue') queueRefresh();
@@ -3193,7 +3193,7 @@ function queueFull(x) {
 }
 function queueButton(label, run, off) { const b = mkEl('button', 'btn btn-slate btn-sm', label); b.type = 'button'; b.disabled = !!off; b.onclick = run; return b; }
 async function queueAct(type, fields) {
-  try { await rpc(type, fields, 60000); } catch (e) { toast('Queue: ' + e.message, 'error'); }
+  try { await rpc(type, fields, 150000); } catch (e) { toast('Queue: ' + e.message, 'error'); }
   QUEUE.shown = ''; await queueRefresh();
 }
 function queueBack(x) {

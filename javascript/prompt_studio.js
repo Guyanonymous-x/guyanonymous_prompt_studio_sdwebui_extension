@@ -15,12 +15,33 @@
         f.contentWindow.postMessage(Object.assign({ ps: 1 }, msg), location.origin);
     }
 
-    async function getJSON(url, options) {
-        const r = await fetch(url, Object.assign({ cache: "no-store", credentials: "same-origin" }, options || {}));
-        const ct = r.headers.get("content-type") || "";
-        const body = ct.includes("json") ? await r.json() : await r.text();
-        if (!r.ok) throw new Error((body && body.error) || String(body) || r.statusText);
-        return body;
+    const TIMEOUT = 30000, LIST_TIMEOUT = 15 * 60000;
+
+    async function getJSON(url, options, ms) {
+        const stop = new AbortController();
+        const timer = setTimeout(() => stop.abort(), ms || TIMEOUT);       // covers reading the reply too
+        try {
+            const r = await fetch(url, Object.assign({ cache: "no-store", credentials: "same-origin" },
+                options || {}, { signal: stop.signal }));
+            const ct = r.headers.get("content-type") || "";
+            const body = ct.includes("json") ? await r.json() : await r.text();
+            if (!r.ok) throw new Error((body && body.error) || String(body) || r.statusText);
+            return body;
+        } catch (e) {
+            if (stop.signal.aborted) throw new Error("The WebUI did not answer in time (" + url.split("?")[0] + ").");
+            throw e;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    // One at a time: send, enqueue and run share the tabs' boxes, so a restore can never undo a later send.
+    // Every wait inside has a limit, so the chain always moves on.
+    let chain = Promise.resolve();
+    function inTurn(work) {
+        const run = chain.then(work);
+        chain = run.catch(() => {});
+        return run;
     }
 
     function fire(node) {
@@ -111,7 +132,11 @@
     async function waitFor(check, ms, what) {
         const end = Date.now() + ms;
         for (;;) {
-            const v = await check();
+            let timer;
+            const late = new Promise((_res, rej) => {                       // a check that hangs is cut off too
+                timer = setTimeout(() => rej(new Error(what)), Math.max(1000, end - Date.now()));
+            });
+            const v = await Promise.race([check(), late]).finally(() => clearTimeout(timer));
             if (v) return v;
             if (Date.now() > end) throw new Error(what);
             await sleep(150);
@@ -209,24 +234,29 @@
             await sleep(400);                       // let Gradio take the new values in
             const known = new Set(await asTaskIds());
             button.click();
+            const added = async () => (await asTaskIds()).find(x => !known.has(x));
             let id;
             try {
-                id = await waitFor(async () => (await asTaskIds()).find(x => !known.has(x)), 8000, "no task");
+                id = await waitFor(() => added().catch(() => null), 20000, "no task");
             } catch (e) {
-                throw new AsEnqueueFailed();
+                id = await added();                 // one more look; if the list cannot be read, that error stands
+                if (!id) throw new AsEnqueueFailed();
             }
-            const text = String(m.prompt || "").replace(/\s+/g, " ").trim().slice(0, 40);
-            await postJSON(AS + "/task/" + encodeURIComponent(id), { name: "Studio: " + text }, "PUT");
-            await postJSON("/prompt-studio/queue/record", Object.assign({ as_id: id }, item));
+            // the task exists now: nothing after this may fail the enqueue (it would be added twice)
+            try {
+                const text = String(m.prompt || "").replace(/\s+/g, " ").trim().slice(0, 40);
+                await postJSON(AS + "/task/" + encodeURIComponent(id), { name: "Studio: " + text }, "PUT");
+            } catch (e) { console.warn("[Prompt Studio] the task could not be named:", e); }
+            try { await postJSON("/prompt-studio/queue/record", Object.assign({ as_id: id }, item)); }
+            catch (e) { console.warn("[Prompt Studio] the task's template could not be recorded:", e); }
         } finally {
-            await restore(before);
+            try { await restore(before); }
+            catch (e) { console.warn("[Prompt Studio] could not restore the tab:", e); }
         }
     }
 
-    let enqueueChain = Promise.resolve();           // one at a time: they share the tab's boxes
-
     function doEnqueue(m) {
-        const run = enqueueChain.then(async () => {
+        return inTurn(async () => {
             const tab = m.target === "img2img" ? "img2img" : "txt2img";
             const state = await queueState();
             const item = queueRecord(Object.assign({}, m, { mode: m.kind || m.mode }), tab);
@@ -245,8 +275,6 @@
             await postJSON("/prompt-studio/queue/add", item);
             return "studio";
         });
-        enqueueChain = run.catch(() => {});
-        return run;
     }
 
     function mainSettings(params) {
@@ -395,9 +423,10 @@
             case "queue:remove": await queueRemove(m); post({ type: "queue:remove:ok", id: m.id }); return;
             case "queue:move": await queueMove(m); post({ type: "queue:move:ok", id: m.id }); return;
             case "queue:clear": await queueClearAll(m); post({ type: "queue:clear:ok", id: m.id }); return;
-            case "queue:run": await queueRun(m); post({ type: "queue:run:ok", id: m.id }); return;
+            case "queue:run": await inTurn(() => queueRun(m)); post({ type: "queue:run:ok", id: m.id }); return;
             case "list": {
-                const r = await getJSON("/prompt-studio/list?folder=" + encodeURIComponent(m.folder));
+                const r = await getJSON("/prompt-studio/list?folder=" + encodeURIComponent(m.folder)
+                    + (m.fresh ? "&fresh=1" : ""), null, LIST_TIMEOUT);
                 post({ type: "list:ok", id: m.id, files: r.files });
                 return;
             }
@@ -429,7 +458,7 @@
                 return;
             }
             case "send":
-                await doSend(m);
+                await inTurn(() => doSend(m));
                 post({ type: "send:ok", id: m.id });
                 return;
             default:

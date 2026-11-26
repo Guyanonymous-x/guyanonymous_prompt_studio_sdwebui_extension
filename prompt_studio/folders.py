@@ -5,6 +5,7 @@ automatically (this extension's own folder, Dynamic Prompts, Wildcards) are
 refreshed at every start and can be hidden but not deleted. User folders can
 be added and removed.
 """
+import copy
 import json
 import os
 import threading
@@ -25,38 +26,73 @@ class StoreError(Exception):
     """The folder list could not be saved (read-only folder, file locked)."""
 
 
+_last_good = {"folders": [], "active": None}
+_refreshed = 0
+
+
+def refreshed():
+    """Goes up each time the folder list is refreshed (the accordion's refresh button)."""
+    return _refreshed
+
+
+def stamp():
+    """A unique file name part: date, time and milliseconds."""
+    now = time.time()
+    return time.strftime("%Y%m%d-%H%M%S", time.localtime(now)) + f"-{int(now * 1000) % 1000:03d}"
+
+
 def _backup_bad_store():
+    """Moves a file that is not valid JSON aside. False if that could not be done."""
+    target = STORE.with_name(f"{STORE.stem}.bad-{stamp()}.json")
+    n = 1
+    while target.exists():
+        n += 1
+        target = STORE.with_name(f"{STORE.stem}.bad-{stamp()}-{n}.json")
     try:
-        STORE.replace(STORE.with_name(f"{STORE.stem}.bad-{int(time.time())}.json"))
+        STORE.replace(target)
     except OSError:
-        pass
+        return False
+    return True
 
 
 def _load():
-    data = {}
-    if STORE.exists():
-        try:
-            data = json.loads(STORE.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            data = None
+    """The folder list. If the file cannot be read, the last good copy, marked so it is never saved over."""
+    global _last_good
+    try:
+        raw = STORE.read_bytes()
+    except FileNotFoundError:
+        return {"folders": [], "active": None}
+    except OSError:
+        return dict(copy.deepcopy(_last_good), unreadable=True)
+    try:
+        data = json.loads(raw.decode("utf-8"))
         if not isinstance(data, dict) or not isinstance(data.get("folders", []), list):
-            _backup_bad_store()      # keep the user's list for recovery instead of overwriting it
-            data = {}
+            raise ValueError("not a folder list")
+    except ValueError:
+        if not _backup_bad_store():      # keep the user's list for recovery instead of overwriting it
+            return {"folders": [], "active": None, "unreadable": True}
+        return {"folders": [], "active": None}
     folders_ = [f for f in data.get("folders", [])
                 if isinstance(f, dict) and isinstance(f.get("id"), str) and isinstance(f.get("path"), str)]
     for f in folders_:
         f.setdefault("label", f["id"])
         f.setdefault("source", "user")
-    return {"folders": folders_, "active": data.get("active")}
+    out = {"folders": folders_, "active": data.get("active")}
+    _last_good = copy.deepcopy(out)
+    return out
 
 
 def _save(data):
+    global _last_good
+    if data.get("unreadable"):
+        raise StoreError("The folder list cannot be read right now, so it was not saved over.")
     tmp = STORE.with_suffix(".tmp")
     try:
         tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
         os.replace(tmp, STORE)
     except OSError as e:
         raise StoreError(f"Could not save the folder list ({e}).") from e
+    _last_good = copy.deepcopy(data)
 
 
 def _usable(f):
@@ -82,7 +118,9 @@ def sync_auto(found):
     except OSError:
         pass
     auto = [{"source": "default", "label": "Prompt Studio (extension folder)", "path": str(DEFAULT_DIR)}] + list(found)
+    global _refreshed
     with _lock:
+        _refreshed += 1
         data = _load()
         by_source = {f.get("source"): f for f in data["folders"] if f.get("source") != "user"}
         seen = set()

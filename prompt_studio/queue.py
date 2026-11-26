@@ -5,10 +5,13 @@ A thread-safe list of items saved to a JSON file so it survives a restart, plus 
 """
 import json
 import os
+import sys
 import threading
 import time
 import uuid
 from pathlib import Path
+
+from prompt_studio.folders import stamp
 
 QUEUE_FILE = Path(__file__).resolve().parent.parent / "prompt_studio_queue.json"
 KINDS = ("exact", "template")
@@ -49,6 +52,15 @@ def _clean(data):
     return out
 
 
+def _valid(item):
+    """A saved item that has everything the queue and the run script need."""
+    return (isinstance(item, dict) and isinstance(item.get("id"), str) and bool(item["id"])
+            and item.get("kind") in KINDS and item.get("target") in TARGETS
+            and item.get("status") in ("waiting", "running", "done", "failed")
+            and all(isinstance(item.get(k), str) for k in ("prompt", "negative"))
+            and isinstance(item.get("seed"), int) and isinstance(item.get("opts"), dict))
+
+
 class StudioQueue:
     def __init__(self, path=QUEUE_FILE):
         self.path = Path(path)
@@ -63,17 +75,29 @@ class StudioQueue:
             return
         items, records = [], {}
         try:
-            data = json.loads(self.path.read_text(encoding="utf-8"))
-            items = [x for x in data.get("items", []) if isinstance(x, dict) and x.get("id")]
-            records = {k: v for k, v in data.get("records", {}).items() if isinstance(v, dict)}
+            raw = self.path.read_bytes()
         except FileNotFoundError:
-            pass
-        except (OSError, ValueError, AttributeError) as e:
-            # keep the unreadable file for the user, then start empty
+            raw = None
+        except OSError as e:                 # not the same as empty: try again later, never save over it
+            raise QueueError(f"The queue file cannot be read: {e}") from e
+        if raw is not None:
             try:
-                os.replace(self.path, str(self.path) + ".broken")
-            except OSError:
-                raise QueueError(f"The queue file cannot be read: {e}") from e
+                data = json.loads(raw.decode("utf-8"))
+                if not isinstance(data, dict) or not isinstance(data.get("items", []), list) \
+                        or not isinstance(data.get("records", {}), dict):
+                    raise ValueError("not a queue file")
+                found = data.get("items", [])
+                items = [x for x in found if _valid(x)]
+                records = {k: v for k, v in data.get("records", {}).items() if isinstance(v, dict)}
+                if len(items) != len(found):
+                    print(f"[Prompt Studio] dropped {len(found) - len(items)} damaged queue item(s)",
+                          file=sys.stderr)
+            except ValueError as e:
+                # keep the broken file for the user, then start empty
+                try:
+                    os.replace(self.path, f"{self.path}.broken-{stamp()}")
+                except OSError as e2:
+                    raise QueueError(f"The queue file is damaged and cannot be set aside: {e2}") from e
         for item in items:
             if item.get("status") == "running":      # the WebUI stopped while this one ran
                 item["status"] = "waiting"
@@ -98,9 +122,13 @@ class StudioQueue:
 
     def snapshot(self):
         with self._lock:
-            self._load()
-            items = [dict(x) for x in self._items]
-            records = {k: dict(v) for k, v in self._records.items()}
+            try:
+                self._load()
+                items = [dict(x) for x in self._items]
+                records = {k: dict(v) for k, v in self._records.items()}
+            except QueueError as e:          # unreadable: empty for this call only
+                print(f"[Prompt Studio] {e}", file=sys.stderr)
+                items, records = [], {}
         counts = {s: 0 for s in ("waiting", "running", "done", "failed")}
         for item in items:
             counts[item.get("status", "waiting")] = counts.get(item.get("status", "waiting"), 0) + 1
@@ -108,7 +136,10 @@ class StudioQueue:
 
     def waiting_count(self, target):
         with self._lock:
-            self._load()
+            try:
+                self._load()
+            except QueueError:
+                return 0
             return sum(1 for x in self._items if x["target"] == target and x["status"] == "waiting")
 
     # ---- changes ----
@@ -119,7 +150,11 @@ class StudioQueue:
         with self._lock:
             self._load()
             self._items.append(item)
-            self._save()
+            try:
+                self._save()
+            except QueueError:
+                self._items.pop()            # the caller is told it failed, so it must not run later
+                raise
         return dict(item)
 
     def remove(self, item_id):

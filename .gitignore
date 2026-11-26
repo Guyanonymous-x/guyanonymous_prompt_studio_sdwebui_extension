@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 *.tmp
 # the user's own folder list and wildcards
-prompt_studio_folders.json
+prompt_studio_folders*
 prompt_studio_queue.json*
 prompt_studio_state*
 wildcards/*

@@ -111,10 +111,10 @@ def _choices(data):
 
 def _local_request(request):
     """Folder edits only from this PC unless the setting allows more (design 3a, 7.4)."""
-    if shared.opts.data.get("prompt_studio_allow_remote_folder_edit", False):
-        return True
     if getattr(shared.cmd_opts, "share", False) or getattr(shared.cmd_opts, "ngrok", None):
         return False                     # tunnels arrive from a local address, so the host check can't be trusted
+    if shared.opts.data.get("prompt_studio_allow_remote_folder_edit", False):
+        return True
     if not getattr(shared.cmd_opts, "listen", False):
         return True
     host = getattr(getattr(request, "client", None), "host", "") or ""

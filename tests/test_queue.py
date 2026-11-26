@@ -85,7 +85,8 @@ class QueueTest(unittest.TestCase):
     def test_broken_file_is_kept(self):
         self.path.write_text("{oops", encoding="utf-8")
         self.assertEqual(self.q.snapshot()["items"], [])
-        self.assertEqual(Path(str(self.path) + ".broken").read_text(encoding="utf-8"), "{oops")
+        kept = list(self.path.parent.glob("q.json.broken-*"))
+        self.assertEqual([p.read_text(encoding="utf-8") for p in kept], ["{oops"])
 
     def test_records(self):
         with self.assertRaises(ValueError):

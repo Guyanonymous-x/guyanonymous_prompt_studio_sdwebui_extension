@@ -57,6 +57,14 @@ def _set_accordion(p, item):
     p.script_args = tuple(args) if isinstance(p.script_args, tuple) else args
 
 
+def _produced(p, proc):
+    """True if all of the item's images were made and saved. The WebUI does not save an
+    interrupted image (unless "Save Interrupted Images" is on)."""
+    expected = max(1, (getattr(p, "n_iter", 1) or 1) * (getattr(p, "batch_size", 1) or 1))
+    images = list(proc.images)[-expected:]
+    return len(images) >= expected and all(getattr(i, "already_saved_as", None) for i in images)
+
+
 class PromptStudioQueueScript(scripts.Script):
     def title(self):
         return TITLE
@@ -85,6 +93,8 @@ class PromptStudioQueueScript(scripts.Script):
             total = done + failed + 1 + store.waiting_count(target)
             state.job_count = total * p.n_iter
             state.job = f"Studio queue item {done + failed + 1} of {total}"
+            q = None
+            state.skipped = False
             try:
                 q = copy.copy(p)
                 q.override_settings = dict(p.override_settings or {})
@@ -96,6 +106,9 @@ class PromptStudioQueueScript(scripts.Script):
                 _set_accordion(q, item)
                 proc = process_images(q)
             except Exception as e:  # one bad item must not stop the run
+                if state.interrupted:                # the interrupt caused it: the item waits
+                    store.requeue(item["id"])
+                    break
                 errors.report("[Prompt Studio] a queue item failed", exc_info=True)
                 store.finish(item["id"], error=f"{type(e).__name__}: {e}")
                 failed += 1
@@ -108,10 +121,22 @@ class PromptStudioQueueScript(scripts.Script):
             subseeds += proc.all_subseeds
             infotexts += proc.infotexts
 
-            if state.interrupted:                    # not finished: it waits for the next run
-                store.requeue(item["id"])
+            if state.interrupted:
+                if _produced(q, proc):               # it had finished: never run it again
+                    store.finish(item["id"], keep_done=keep)
+                    done += 1
+                else:
+                    store.requeue(item["id"])
                 break
+            if state.skipped:                        # the user chose to skip it
+                state.skipped = False
+                store.finish(item["id"])
+                done += 1
+                continue
             if not proc.images:
+                if getattr(state, "stopping_generation", False):
+                    store.requeue(item["id"])        # asked to stop before it began
+                    break
                 store.finish(item["id"], error="No image was made. See the WebUI console.")
                 failed += 1
                 continue

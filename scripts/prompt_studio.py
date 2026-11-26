@@ -153,10 +153,8 @@ class PromptStudioScript(scripts.Script):
                 mark = gr.Checkbox(label="Mark missing wildcards (for checking)", value=False,
                                    elem_id=f"prompt_studio_{tab}_mark")
             status = gr.HTML(status_html(data), elem_id=f"prompt_studio_{tab}_status")
-            # Filled by the WebUI's PNG Info paste (never switches the panel on by itself);
-            # "Restore template" puts it back in the prompt box.
-            pasted_template = gr.Textbox(visible=False, elem_id=f"prompt_studio_{tab}_pasted_template")
-            pasted_negative = gr.Textbox(visible=False, elem_id=f"prompt_studio_{tab}_pasted_negative")
+            # "Restore template" puts the Studio template of the last pasted PNG Info back in the
+            # prompt box (the paste itself never switches the panel on).
             restore = gr.Button("Restore template from pasted PNG Info", elem_id=f"prompt_studio_{tab}_restore")
             with gr.Accordion("Manage folders", open=False):
                 with gr.Row():
@@ -203,25 +201,27 @@ class PromptStudioScript(scripts.Script):
                 return _folder_updates(folders.snapshot(), str(e))
             return _folder_updates(data)
 
-        # PNG Info paste: missing fields become "" so an older paste never lingers
-        self.infotext_fields = [
-            (pasted_template, lambda d: d.get("Studio template", "")),
-            (pasted_negative, lambda d: d.get("Studio negative template", "")),
-        ]
         prompt_box = getattr(self, "_ps_prompt_box", None)
         negative_box = getattr(self, "_ps_negative_box", None)
         if prompt_box is not None:
-            def do_restore(template, negative):
-                if not template:
-                    return (gr.update(), gr.update(), gr.update(),
-                            gr.update(value="<p><b>Paste an image's PNG Info first (the ↙ button); "
-                                            "it has no Studio template yet.</b></p>" + status_html(folders.snapshot())))
-                return (template, negative if negative else gr.update(), True,
-                        gr.update(value="<p><b>Template restored and the panel switched on.</b></p>"
-                                        + status_html(folders.snapshot())))
+            has_negative = negative_box is not None
 
-            outputs = [prompt_box, negative_box if negative_box is not None else pasted_negative, enabled, status]
-            restore.click(fn=do_restore, inputs=[pasted_template, pasted_negative], outputs=outputs)
+            def do_restore():
+                template, negative = _last_pasted.get("template", ""), _last_pasted.get("negative", "")
+                if not template:
+                    out = [gr.update(), gr.update(),
+                           gr.update(value="<p><b>Paste an image's PNG Info first (the ↙ button); "
+                                           "it has no Studio template yet.</b></p>" + status_html(folders.snapshot()))]
+                else:
+                    out = [template, True,
+                           gr.update(value="<p><b>Template restored and the panel switched on.</b></p>"
+                                           + status_html(folders.snapshot()))]
+                if has_negative:
+                    out.insert(1, negative if (template and negative) else gr.update())
+                return tuple(out)
+
+            outputs = [prompt_box] + ([negative_box] if has_negative else []) + [enabled, status]
+            restore.click(fn=do_restore, inputs=[], outputs=outputs)
         else:
             restore.visible = False
 
@@ -382,6 +382,19 @@ def on_ui_settings():
 
 
 script_callbacks.on_ui_settings(on_ui_settings)
+
+
+# The Studio fields of the last PNG Info pasted with the ↙ button (any tab); empty when the
+# pasted info had none, so an older paste never lingers.
+_last_pasted = {}
+
+
+def on_infotext_pasted(_infotext, params):
+    _last_pasted["template"] = str(params.get("Studio template", "") or "")
+    _last_pasted["negative"] = str(params.get("Studio negative template", "") or "")
+
+
+script_callbacks.on_infotext_pasted(on_infotext_pasted)
 
 
 # ---- stage 2: the Prompt Studio tab (docs/specs/BRIDGE.md) ----
